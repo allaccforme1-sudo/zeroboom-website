@@ -13,7 +13,6 @@
         }
         body.fa { font-family: 'Vazirmatn', 'Tahoma', sans-serif; }
 
-        /* Navbar */
         .navbar {
             position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
             display: flex; justify-content: space-between; align-items: center;
@@ -25,14 +24,6 @@
             background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-        .navbar-links { display: flex; gap: 30px; align-items: center; }
-        .nav-link {
-            color: #ffffff; text-decoration: none; font-weight: 500; font-size: 0.95rem;
-            padding: 8px 16px; border-radius: 50px; transition: all 0.3s ease;
-        }
-        .nav-link:hover, .nav-link.active {
-            background: rgba(102, 126, 234, 0.2); color: #a5b4fc;
-        }
         .lang-switcher {
             background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(102, 126, 234, 0.5);
             border-radius: 50px; padding: 8px 20px; color: #fff; font-weight: 600;
@@ -40,7 +31,6 @@
         }
         .lang-switcher:hover { background: linear-gradient(135deg, #667eea, #764ba2); }
 
-        /* Slider Section */
         .slider-container {
             position: relative; width: 100%; height: 100vh; overflow: hidden;
         }
@@ -67,7 +57,6 @@
         }
         .slide-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4); }
 
-        /* Dots */
         .slider-dots {
             position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
             display: flex; gap: 12px; z-index: 10;
@@ -89,18 +78,13 @@
 </head>
 <body>
 
-    <!-- Navbar -->
     <nav class="navbar">
         <a href="index.html" class="navbar-logo">ZeroBoom</a>
-        <div class="navbar-links">
-            <a href="demos.html" class="nav-link active" id="navDemo">Demo Sites</a>
-        </div>
         <button class="lang-switcher" onclick="toggleLanguage()">
             <span id="langText">فارسی</span>
         </button>
     </nav>
 
-    <!-- Auto Slider -->
     <div class="slider-container">
         <!-- Slide 1: Clinic -->
         <div class="slide active">
@@ -126,7 +110,6 @@
             <a href="demo-restaurant.html" class="slide-btn" id="btn3">View Demo</a>
         </div>
 
-        <!-- Dots -->
         <div class="slider-dots">
             <div class="dot active" onclick="goToSlide(0)"></div>
             <div class="dot" onclick="goToSlide(1)"></div>
@@ -135,17 +118,16 @@
     </div>
 
     <script>
-        // --- Translation ---
         const translations = {
             en: {
-                navDemo: "Demo Sites", langText: "فارسی",
+                langText: "فارسی",
                 title1: "Beauty Clinic", desc1: "A modern, elegant design for medical and beauty clinics with online booking features.", btn1: "View Demo",
                 title2: "Real Estate", desc2: "Professional property listing with advanced search, gallery, and agent contact forms.", btn2: "View Demo",
                 title3: "Restaurant & Cafe", desc3: "A delicious digital menu, table reservation system, and beautiful food gallery.", btn3: "View Demo",
                 dir: "ltr", lang: "en"
             },
             fa: {
-                navDemo: "سایت‌های پیش‌ساخته", langText: "English",
+                langText: "English",
                 title1: "کلینیک زیبایی", desc1: "طراحی مدرن و شیک برای کلینیک‌های پزشکی و زیبایی همراه با قابلیت رزرو آنلاین.", btn1: "مشاهده دمو",
                 title2: "املاک و مستغلات", desc2: "نمایش حرفه‌ای املاک با جستجوی پیشرفته، گالری تصاویر و فرم تماس با مشاور.", btn2: "مشاهده دمو",
                 title3: "رستوران و کافه", desc3: "منوی دیجیتال جذاب، سیستم رزرو میز و گالری زیبای غذاها.", btn3: "مشاهده دمو",
@@ -157,7 +139,7 @@
         function applyLanguage(lang) {
             const t = translations[lang];
             if (!t) return;
-            const ids = ['navDemo', 'langText', 'title1', 'desc1', 'btn1', 'title2', 'desc2', 'btn2', 'title3', 'desc3', 'btn3'];
+            const ids = ['langText', 'title1', 'desc1', 'btn1', 'title2', 'desc2', 'btn2', 'title3', 'desc3', 'btn3'];
             ids.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = t[id]; });
             document.documentElement.lang = t.lang; document.documentElement.dir = t.dir;
             if (lang === 'fa') document.body.classList.add('fa'); else document.body.classList.remove('fa');
@@ -169,7 +151,6 @@
         }
         applyLanguage(currentLang);
 
-        // --- Auto Slider Logic (Every 5 Seconds) ---
         let currentSlide = 0;
         const slides = document.querySelectorAll('.slide');
         const dots = document.querySelectorAll('.dot');
@@ -189,10 +170,9 @@
 
         function goToSlide(index) {
             showSlide(index);
-            resetTimer(); // Reset timer when user clicks manually
+            resetTimer();
         }
 
-        // Auto play every 5000ms (5 seconds)
         let slideTimer = setInterval(nextSlide, 5000);
 
         function resetTimer() {
