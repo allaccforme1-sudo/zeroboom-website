@@ -20,27 +20,63 @@
         }
 
         body {
-    font-family: 'Lato', sans-serif;
-    ...
-body.fa {
-    font-family: 'Yekan Bakh', 'Tahoma', sans-serif;
-    font-weight: 300;
-}
-body.fa h1, body.fa h2, body.fa h3 {
-    font-family: 'Yekan Bakh', serif;
-    font-weight: 500;
-}
-
-h1, h2, h3 {
-    font-family: 'Playfair Display', serif;
-    font-weight: 400;
-    letter-spacing: 0.5px;
-}
+            font-family: 'Lato', sans-serif;
+            background-color: var(--pearl);
+            color: var(--charcoal);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.7;
+            transition: font-family 0.3s ease;
+            position: relative;
+        }
+        body.fa {
+            font-family: 'Yekan Bakh', 'Tahoma', sans-serif;
+            font-weight: 300;
+        }
+        body.fa h1, body.fa h2, body.fa h3 {
+            font-family: 'Yekan Bakh', serif;
+            font-weight: 500;
+        }
 
         h1, h2, h3 {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: 'Playfair Display', serif;
             font-weight: 400;
             letter-spacing: 0.5px;
+        }
+
+        /* === GIF پس‌زمینه کل سایت === */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: url('clinic-bg.gif');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -2;
+            animation: subtleZoom 30s infinite alternate ease-in-out;
+        }
+
+        /* === لایه سفید صدفی نیمه‌شفاف روی GIF === */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(
+                180deg,
+                rgba(250, 248, 245, 0.88) 0%,
+                rgba(250, 248, 245, 0.92) 50%,
+                rgba(240, 235, 227, 0.95) 100%
+            );
+            z-index: -1;
+        }
+
+        /* === انیمیشن زوم خیلی آروم === */
+        @keyframes subtleZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.08); }
         }
 
         /* === Navbar === */
@@ -55,7 +91,7 @@ h1, h2, h3 {
             display: flex; justify-content: space-between; align-items: center;
         }
         .nav-logo {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: 'Playfair Display', serif;
             font-size: 1.8rem; font-weight: 500;
             color: var(--charcoal); text-decoration: none;
             letter-spacing: 3px;
@@ -82,15 +118,7 @@ h1, h2, h3 {
             text-align: center;
             padding: 120px 20px 80px;
             position: relative;
-        }
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            width: 800px; height: 800px;
-            background: radial-gradient(circle, rgba(201, 168, 124, 0.08) 0%, transparent 70%);
-            transform: translate(-50%, -50%);
-            z-index: 0;
+            z-index: 1;
         }
         .hero-content { position: relative; z-index: 1; }
         
@@ -164,6 +192,8 @@ h1, h2, h3 {
             padding: 120px 20px;
             max-width: 1300px;
             margin: 0 auto;
+            position: relative;
+            z-index: 1;
         }
         .section-header {
             text-align: center;
@@ -198,6 +228,9 @@ h1, h2, h3 {
             padding: 40px 20px;
             transition: all 0.4s ease;
             position: relative;
+            background: rgba(250, 248, 245, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
         }
         .service-card::after {
             content: '';
@@ -212,7 +245,7 @@ h1, h2, h3 {
         .service-card:hover { transform: translateY(-5px); }
         
         .service-number {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: 'Playfair Display', serif;
             font-size: 0.9rem;
             color: var(--rose-gold);
             letter-spacing: 2px;
@@ -249,12 +282,14 @@ h1, h2, h3 {
         .quote-section {
             padding: 100px 20px;
             text-align: center;
-            background: var(--pearl-dark);
+            background: rgba(240, 235, 227, 0.98);
+            backdrop-filter: blur(10px);
             position: relative;
+            z-index: 2;
         }
         .quote-section::before, .quote-section::after {
             content: '"';
-            font-family: 'Cormorant Garamond', serif;
+            font-family: 'Playfair Display', serif;
             font-size: 8rem;
             color: var(--rose-gold);
             opacity: 0.3;
@@ -265,7 +300,7 @@ h1, h2, h3 {
         .quote-section::after { bottom: -40px; right: 10%; transform: rotate(180deg); }
         
         .quote-text {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: 'Playfair Display', serif;
             font-size: 2rem;
             font-style: italic;
             font-weight: 300;
@@ -287,10 +322,17 @@ h1, h2, h3 {
         .cta-section {
             padding: 120px 20px;
             text-align: center;
+            position: relative;
+            z-index: 1;
         }
         .cta-box {
             max-width: 700px;
             margin: 0 auto;
+            background: rgba(250, 248, 245, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 60px 40px;
+            border-radius: 15px;
+            border: 1px solid var(--light-line);
         }
         .cta-box h2 {
             font-size: 3rem;
@@ -313,10 +355,12 @@ h1, h2, h3 {
             text-align: center;
             padding: 50px 20px;
             border-top: 1px solid var(--light-line);
-            background: var(--pearl);
+            background: rgba(240, 235, 227, 0.95);
+            position: relative;
+            z-index: 2;
         }
         .footer-logo {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: 'Playfair Display', serif;
             font-size: 1.5rem;
             letter-spacing: 4px;
             color: var(--charcoal);
@@ -349,6 +393,7 @@ h1, h2, h3 {
             .service-card h3 { font-size: 1.4rem; }
             .quote-text { font-size: 1.4rem; }
             .cta-box h2 { font-size: 2rem; }
+            .cta-box { padding: 40px 25px; }
         }
     </style>
 </head>
@@ -385,7 +430,6 @@ h1, h2, h3 {
         </div>
         
         <div class="services-grid">
-            <!-- Card 1 -->
             <div class="service-card">
                 <span class="service-number">— 01 —</span>
                 <div class="service-icon">
@@ -394,7 +438,6 @@ h1, h2, h3 {
                 <h3 id="serv1Title">Facial Rejuvenation</h3>
                 <p id="serv1Desc">Advanced treatments combining cutting-edge technology with time-honored techniques to restore your skin's youthful luminosity.</p>
             </div>
-            <!-- Card 2 -->
             <div class="service-card">
                 <span class="service-number">— 02 —</span>
                 <div class="service-icon">
@@ -403,7 +446,6 @@ h1, h2, h3 {
                 <h3 id="serv2Title">Laser Precision</h3>
                 <p id="serv2Desc">State-of-the-art laser therapies delivered with meticulous precision, ensuring comfort and remarkable, lasting results.</p>
             </div>
-            <!-- Card 3 -->
             <div class="service-card">
                 <span class="service-number">— 03 —</span>
                 <div class="service-icon">
@@ -495,14 +537,12 @@ h1, h2, h3 {
             const t = translations[lang];
             if (!t) return;
             
-            // Text elements
             const textIds = ['langText', 'heroTag', 'heroDesc', 'heroBtn', 'servicesTag', 'serv1Title', 'serv1Desc', 'serv2Title', 'serv2Desc', 'serv3Title', 'serv3Desc', 'quoteText', 'quoteAuthor', 'ctaDesc', 'ctaBtn', 'footerText'];
             textIds.forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.textContent = t[id];
             });
             
-            // HTML elements (with em tags)
             const htmlIds = ['heroTitle', 'servicesTitle', 'ctaTitle'];
             htmlIds.forEach(id => {
                 const el = document.getElementById(id);
