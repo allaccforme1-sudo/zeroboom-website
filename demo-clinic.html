@@ -395,22 +395,28 @@ body::after {
 </head>
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar">
-        <a href="index.html" class="nav-logo">LUMI<span>È</span>RE</a>
+   <!-- Navbar -->
+<nav class="navbar">
+    <a href="index.html" class="nav-logo">LUMI<span>È</span>RE</a>
+    
+    <div style="display: flex; align-items: center; gap: 15px;">
         <button class="lang-switcher" onclick="toggleLanguage()">
             <span id="langText">فا</span>
         </button>
-    </nav>
+        
+        <!-- دکمه منوی همبرگری -->
+        <button class="hamburger" id="hamburgerBtn">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <span class="hero-tag" id="heroTag">Premium Beauty Clinic</span>
-            <h1 id="heroTitle">The Art of <em>Timeless</em> Beauty</h1>
-            <p id="heroDesc">Where science meets elegance. Experience personalized treatments crafted to reveal your natural radiance in a sanctuary of pure luxury.</p>
-            <a href="#" class="hero-btn" id="heroBtn">Book Consultation</a>
-        </div>
+<!-- منوی کشویی موبایل (دقیقاً زیر nav اضافه کن) -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#hero" onclick="closeMenu()">خانه</a>
+    <a href="#services" onclick="closeMenu()">خدمات</a>
+    <a href="#contact" onclick="closeMenu()">تماس</a>
+</div>
     </section>
 
     <!-- Services Section -->
