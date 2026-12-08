@@ -7,126 +7,206 @@
     <meta name="description" content="Professional beauty clinic website template by ZeroBoom.">
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Segoe UI', 'Arial', sans-serif;
-            background: #0a0a0a; color: #ffffff;
-            min-height: 100vh; overflow-x: hidden;
-            transition: font-family 0.3s ease;
-        }
-        body.fa { font-family: 'Vazirmatn', 'Tahoma', sans-serif; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Segoe UI', 'Arial', sans-serif;
+        background-color: #050505; /* پس‌زمینه خیلی تیره و شیک */
+        color: #ffffff;
+        min-height: 100vh; 
+        overflow-x: hidden;
+        transition: font-family 0.3s ease;
+        position: relative;
+    }
+    body.fa { font-family: 'Vazirmatn', 'Tahoma', sans-serif; }
 
-        /* Navbar */
-        .navbar {
-            position: fixed; top: 0; left: 0; width: 100%; padding: 20px 50px;
-            background: rgba(10, 10, 10, 0.8); backdrop-filter: blur(15px);
-            border-bottom: 1px solid rgba(102, 126, 234, 0.3); z-index: 100;
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        .nav-logo {
-            font-size: 1.5rem; font-weight: 900; text-decoration: none;
-            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .lang-switcher {
-            background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(102, 126, 234, 0.5);
-            border-radius: 50px; padding: 8px 20px; color: #fff; font-weight: 600;
-            cursor: pointer; transition: all 0.3s ease;
-        }
-        .lang-switcher:hover { background: linear-gradient(135deg, #667eea, #764ba2); }
+    /* === پس‌زمینه خفن: توپ‌های نورانی متحرک === */
+    body::before, body::after {
+        content: '';
+        position: fixed;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        filter: blur(120px); /* محو کردن برای ایجاد هاله نور */
+        z-index: -2;
+        opacity: 0.4;
+        animation: floatBlob 12s infinite alternate ease-in-out;
+    }
+    body::before {
+        background: radial-gradient(circle, #667eea 0%, transparent 70%);
+        top: -150px;
+        left: -150px;
+    }
+    body::after {
+        background: radial-gradient(circle, #f093fb 0%, transparent 70%);
+        bottom: -150px;
+        right: -150px;
+        animation-delay: -6s;
+    }
+    @keyframes floatBlob {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(80px, 60px) scale(1.2); }
+    }
 
-        /* Hero Section */
-        .hero {
-            min-height: 100vh; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; text-align: center;
-            padding: 120px 20px 80px;
-            background: radial-gradient(circle at 50% 30%, rgba(102, 126, 234, 0.15) 0%, #0a0a0a 70%);
-        }
-        .hero-badge {
-            display: inline-block; padding: 8px 20px;
-            background: rgba(240, 147, 251, 0.1); border: 1px solid rgba(240, 147, 251, 0.3);
-            border-radius: 50px; color: #f093fb; font-size: 0.9rem; font-weight: 600;
-            margin-bottom: 20px; animation: fadeInDown 0.8s ease-out;
-        }
-        .hero h1 {
-            font-size: 3.5rem; font-weight: 900; margin-bottom: 20px; line-height: 1.2;
-            background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            animation: fadeInUp 0.8s ease-out 0.2s both;
-        }
-        .hero p {
-            font-size: 1.2rem; color: #aaaaaa; max-width: 600px; margin-bottom: 40px; line-height: 1.7;
-            animation: fadeInUp 0.8s ease-out 0.4s both;
-        }
-        .hero-btn {
-            padding: 15px 40px; font-size: 1.1rem; font-weight: 700; color: #fff;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border: none; border-radius: 50px; cursor: pointer; text-decoration: none;
-            transition: all 0.3s ease; animation: fadeInUp 0.8s ease-out 0.6s both;
-        }
-        .hero-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4); }
+    /* === پترن شبکه‌ای ظریف روی پس‌زمینه === */
+    .grid-overlay {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-image: 
+            linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        z-index: -1;
+        pointer-events: none;
+    }
 
-        /* Services Section */
-        .services { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
-        .section-title {
-            text-align: center; font-size: 2.5rem; font-weight: 900; margin-bottom: 15px;
-            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .section-subtitle { text-align: center; color: #aaaaaa; margin-bottom: 60px; font-size: 1.1rem; }
-        
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .service-card {
-            background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px);
-            border: 1px solid rgba(102, 126, 234, 0.2); border-radius: 20px;
-            padding: 40px 30px; text-align: center; transition: all 0.4s ease;
-        }
-        .service-card:hover {
-            transform: translateY(-10px); border-color: rgba(240, 147, 251, 0.5);
-            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15); background: rgba(255, 255, 255, 0.05);
-        }
-        .service-icon {
-            width: 70px; height: 70px; margin: 0 auto 25px;
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(240, 147, 251, 0.2));
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-        }
-        .service-icon svg { width: 35px; height: 35px; stroke: #f093fb; fill: none; stroke-width: 2; }
-        .service-card h3 { font-size: 1.4rem; margin-bottom: 15px; color: #fff; }
-        .service-card p { color: #aaaaaa; line-height: 1.6; font-size: 0.95rem; }
+    /* Navbar */
+    .navbar {
+        position: fixed; top: 0; left: 0; width: 100%; padding: 20px 50px;
+        background: rgba(5, 5, 5, 0.6); backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(102, 126, 234, 0.2); z-index: 100;
+        display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-logo {
+        font-size: 1.5rem; font-weight: 900; text-decoration: none;
+        background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .lang-switcher {
+        background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(102, 126, 234, 0.4);
+        border-radius: 50px; padding: 8px 20px; color: #fff; font-weight: 600;
+        cursor: pointer; transition: all 0.3s ease;
+    }
+    .lang-switcher:hover { 
+        background: linear-gradient(135deg, #667eea, #764ba2); 
+        border-color: transparent;
+        box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+    }
 
-        /* CTA Section */
-        .cta-section {
-            padding: 80px 20px; text-align: center;
-            background: linear-gradient(180deg, #0a0a0a 0%, rgba(102, 126, 234, 0.1) 100%);
-        }
-        .cta-box {
-            max-width: 800px; margin: 0 auto;
-            background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px);
-            border: 1px solid rgba(102, 126, 234, 0.3); border-radius: 25px;
-            padding: 60px 40px;
-        }
-        .cta-box h2 { font-size: 2.2rem; margin-bottom: 20px; color: #fff; }
-        .cta-box p { color: #cccccc; margin-bottom: 30px; font-size: 1.1rem; }
+    /* Hero Section */
+    .hero {
+        min-height: 100vh; display: flex; flex-direction: column;
+        justify-content: center; align-items: center; text-align: center;
+        padding: 120px 20px 80px; position: relative;
+    }
+    .hero-badge {
+        display: inline-block; padding: 8px 20px;
+        background: rgba(240, 147, 251, 0.1); border: 1px solid rgba(240, 147, 251, 0.3);
+        border-radius: 50px; color: #f093fb; font-size: 0.9rem; font-weight: 600;
+        margin-bottom: 25px; animation: fadeInDown 0.8s ease-out;
+        backdrop-filter: blur(5px);
+    }
+    .hero h1 {
+        font-size: 4rem; font-weight: 900; margin-bottom: 25px; line-height: 1.1;
+        background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 50%, #f093fb 100%);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        animation: fadeInUp 0.8s ease-out 0.2s both;
+        text-shadow: 0 0 40px rgba(102, 126, 234, 0.3);
+    }
+    .hero p {
+        font-size: 1.25rem; color: #b0b0b0; max-width: 650px; margin-bottom: 45px; line-height: 1.8;
+        animation: fadeInUp 0.8s ease-out 0.4s both;
+    }
+    .hero-btn {
+        padding: 16px 45px; font-size: 1.1rem; font-weight: 700; color: #fff;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none; border-radius: 50px; cursor: pointer; text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        animation: fadeInUp 0.8s ease-out 0.6s both;
+        position: relative; overflow: hidden;
+    }
+    .hero-btn::before {
+        content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
+    }
+    .hero-btn:hover::before { left: 100%; }
+    .hero-btn:hover { 
+        transform: translateY(-5px) scale(1.05); 
+        box-shadow: 0 20px 40px rgba(102, 126, 234, 0.5); 
+    }
 
-        /* Footer */
-        .footer {
-            text-align: center; padding: 40px 20px; border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: #666; font-size: 0.9rem;
-        }
+    /* Services Section */
+    .services { padding: 100px 20px; max-width: 1200px; margin: 0 auto; position: relative; }
+    .section-title {
+        text-align: center; font-size: 2.8rem; font-weight: 900; margin-bottom: 15px;
+        background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .section-subtitle { text-align: center; color: #888; margin-bottom: 70px; font-size: 1.15rem; }
+    
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px; }
+    .service-card {
+        background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 24px;
+        padding: 45px 35px; text-align: center; transition: all 0.4s ease;
+        position: relative; overflow: hidden;
+    }
+    .service-card::before {
+        content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        background: radial-gradient(circle at top right, rgba(102, 126, 234, 0.1), transparent 60%);
+        opacity: 0; transition: opacity 0.4s ease;
+    }
+    .service-card:hover {
+        transform: translateY(-12px); 
+        border-color: rgba(102, 126, 234, 0.4);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(102, 126, 234, 0.15); 
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+        width: 80px; height: 80px; margin: 0 auto 30px;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(240, 147, 251, 0.15));
+        border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; 
+        display: flex; align-items: center; justify-content: center;
+        transition: transform 0.4s ease;
+    }
+    .service-card:hover .service-icon { transform: scale(1.1) rotate(5deg); }
+    .service-icon svg { width: 40px; height: 40px; stroke: #a5b4fc; fill: none; stroke-width: 1.5; }
+    .service-card h3 { font-size: 1.5rem; margin-bottom: 15px; color: #fff; font-weight: 700; }
+    .service-card p { color: #999; line-height: 1.7; font-size: 1rem; }
 
-        /* Animations */
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    /* CTA Section */
+    .cta-section {
+        padding: 100px 20px; text-align: center; position: relative;
+    }
+    .cta-box {
+        max-width: 850px; margin: 0 auto;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(240, 147, 251, 0.05)); 
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(102, 126, 234, 0.3); border-radius: 30px;
+        padding: 70px 40px; position: relative; overflow: hidden;
+    }
+    .cta-box::before {
+        content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+        background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 60%);
+        animation: rotateBg 15s linear infinite;
+    }
+    @keyframes rotateBg { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    
+    .cta-box h2 { font-size: 2.5rem; margin-bottom: 20px; color: #fff; position: relative; z-index: 1; font-weight: 900; }
+    .cta-box p { color: #ccc; margin-bottom: 35px; font-size: 1.15rem; position: relative; z-index: 1; }
+    .cta-box .hero-btn { position: relative; z-index: 1; }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .navbar { padding: 15px 20px; }
-            .hero h1 { font-size: 2.2rem; }
-            .hero p { font-size: 1rem; }
-            .section-title { font-size: 1.8rem; }
-            .services-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+    /* Footer */
+    .footer {
+        text-align: center; padding: 50px 20px; border-top: 1px solid rgba(255, 255, 255, 0.05);
+        color: #555; font-size: 0.9rem; background: rgba(0,0,0,0.3);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .navbar { padding: 15px 20px; }
+        .hero h1 { font-size: 2.5rem; }
+        .hero p { font-size: 1.05rem; }
+        .section-title { font-size: 2rem; }
+        .services-grid { grid-template-columns: 1fr; }
+        .cta-box { padding: 50px 25px; }
+        .cta-box h2 { font-size: 1.8rem; }
+    }
+</style>
 </head>
 <body>
 
