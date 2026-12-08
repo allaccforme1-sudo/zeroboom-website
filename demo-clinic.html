@@ -73,7 +73,6 @@
             z-index: -1;
         }
 
-        /* === انیمیشن زوم خیلی آروم === */
         @keyframes subtleZoom {
             0% { transform: scale(1); }
             100% { transform: scale(1.08); }
@@ -120,7 +119,7 @@
             position: relative;
             z-index: 1;
         }
-        .hero-content { position: relative; z-index: 1; }
+        .hero-content { position: relative; z-index: 2; }
         
         .hero-tag {
             display: inline-block;
@@ -228,9 +227,6 @@
             padding: 40px 20px;
             transition: all 0.4s ease;
             position: relative;
-            background: rgba(250, 248, 245, 0.7);
-            backdrop-filter: blur(10px);
-            border-radius: 10px;
         }
         .service-card::after {
             content: '';
@@ -278,7 +274,7 @@
             margin: 0 auto;
         }
 
-        /* === Quote Section === */
+        /* === Quote Section (پوشاننده GIF) === */
         .quote-section {
             padding: 100px 20px;
             text-align: center;
@@ -311,6 +307,11 @@
             position: relative;
             z-index: 1;
         }
+        body.fa .quote-text {
+            font-family: 'Yekan Bakh', serif;
+            font-style: normal;
+            font-weight: 500;
+        }
         .quote-author {
             font-size: 0.8rem;
             letter-spacing: 3px;
@@ -328,11 +329,6 @@
         .cta-box {
             max-width: 700px;
             margin: 0 auto;
-            background: rgba(250, 248, 245, 0.85);
-            backdrop-filter: blur(15px);
-            padding: 60px 40px;
-            border-radius: 15px;
-            border: 1px solid var(--light-line);
         }
         .cta-box h2 {
             font-size: 3rem;
@@ -355,9 +351,9 @@
             text-align: center;
             padding: 50px 20px;
             border-top: 1px solid var(--light-line);
-            background: rgba(240, 235, 227, 0.95);
+            background: rgba(250, 248, 245, 0.95);
             position: relative;
-            z-index: 2;
+            z-index: 1;
         }
         .footer-logo {
             font-family: 'Playfair Display', serif;
@@ -393,7 +389,6 @@
             .service-card h3 { font-size: 1.4rem; }
             .quote-text { font-size: 1.4rem; }
             .cta-box h2 { font-size: 2rem; }
-            .cta-box { padding: 40px 25px; }
         }
     </style>
 </head>
