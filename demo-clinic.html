@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Clinic Demo | ZeroBoom</title>
+    <meta name="description" content="Professional beauty clinic website template by ZeroBoom.">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            background: #0a0a0a; color: #ffffff;
+            min-height: 100vh; overflow-x: hidden;
+            transition: font-family 0.3s ease;
+        }
+        body.fa { font-family: 'Vazirmatn', 'Tahoma', sans-serif; }
+
+        /* Navbar */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 20px 50px;
+            background: rgba(10, 10, 10, 0.8); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(102, 126, 234, 0.3); z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .nav-logo {
+            font-size: 1.5rem; font-weight: 900; text-decoration: none;
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .lang-switcher {
+            background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(102, 126, 234, 0.5);
+            border-radius: 50px; padding: 8px 20px; color: #fff; font-weight: 600;
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .lang-switcher:hover { background: linear-gradient(135deg, #667eea, #764ba2); }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 120px 20px 80px;
+            background: radial-gradient(circle at 50% 30%, rgba(102, 126, 234, 0.15) 0%, #0a0a0a 70%);
+        }
+        .hero-badge {
+            display: inline-block; padding: 8px 20px;
+            background: rgba(240, 147, 251, 0.1); border: 1px solid rgba(240, 147, 251, 0.3);
+            border-radius: 50px; color: #f093fb; font-size: 0.9rem; font-weight: 600;
+            margin-bottom: 20px; animation: fadeInDown 0.8s ease-out;
+        }
+        .hero h1 {
+            font-size: 3.5rem; font-weight: 900; margin-bottom: 20px; line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        .hero p {
+            font-size: 1.2rem; color: #aaaaaa; max-width: 600px; margin-bottom: 40px; line-height: 1.7;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+        .hero-btn {
+            padding: 15px 40px; font-size: 1.1rem; font-weight: 700; color: #fff;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none; border-radius: 50px; cursor: pointer; text-decoration: none;
+            transition: all 0.3s ease; animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+        .hero-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4); }
+
+        /* Services Section */
+        .services { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title {
+            text-align: center; font-size: 2.5rem; font-weight: 900; margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .section-subtitle { text-align: center; color: #aaaaaa; margin-bottom: 60px; font-size: 1.1rem; }
+        
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card {
+            background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px);
+            border: 1px solid rgba(102, 126, 234, 0.2); border-radius: 20px;
+            padding: 40px 30px; text-align: center; transition: all 0.4s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-10px); border-color: rgba(240, 147, 251, 0.5);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15); background: rgba(255, 255, 255, 0.05);
+        }
+        .service-icon {
+            width: 70px; height: 70px; margin: 0 auto 25px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(240, 147, 251, 0.2));
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        }
+        .service-icon svg { width: 35px; height: 35px; stroke: #f093fb; fill: none; stroke-width: 2; }
+        .service-card h3 { font-size: 1.4rem; margin-bottom: 15px; color: #fff; }
+        .service-card p { color: #aaaaaa; line-height: 1.6; font-size: 0.95rem; }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 20px; text-align: center;
+            background: linear-gradient(180deg, #0a0a0a 0%, rgba(102, 126, 234, 0.1) 100%);
+        }
+        .cta-box {
+            max-width: 800px; margin: 0 auto;
+            background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px);
+            border: 1px solid rgba(102, 126, 234, 0.3); border-radius: 25px;
+            padding: 60px 40px;
+        }
+        .cta-box h2 { font-size: 2.2rem; margin-bottom: 20px; color: #fff; }
+        .cta-box p { color: #cccccc; margin-bottom: 30px; font-size: 1.1rem; }
+
+        /* Footer */
+        .footer {
+            text-align: center; padding: 40px 20px; border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #666; font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 20px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .section-title { font-size: 1.8rem; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">ZeroBoom Demo</a>
+        <button class="lang-switcher" onclick="toggleLanguage()">
+            <span id="langText">فارسی</span>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <span class="hero-badge" id="heroBadge">✨ Premium Template</span>
+        <h1 id="heroTitle">Modern Beauty Clinic</h1>
+        <p id="heroDesc">A sleek, professional, and fully responsive website template designed specifically for medical and beauty clinics to attract more clients.</p>
+        <a href="#" class="hero-btn" id="heroBtn">Book an Appointment</a>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <h2 class="section-title" id="servicesTitle">Our Services</h2>
+        <p class="section-subtitle" id="servicesSubtitle">Comprehensive care for your beauty and health</p>
+        
+        <div class="services-grid">
+            <!-- Card 1 -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg>
+                </div>
+                <h3 id="serv1Title">Skin Care</h3>
+                <p id="serv1Desc">Advanced facial treatments and skin rejuvenation therapies tailored to your unique skin type.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"></path></svg>
+                </div>
+                <h3 id="serv2Title">Laser Therapy</h3>
+                <p id="serv2Desc">State-of-the-art laser hair removal and skin correction with maximum comfort and safety.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+                </div>
+                <h3 id="serv3Title">Expert Consultation</h3>
+                <p id="serv3Desc">Free initial consultation with our certified dermatologists to create your personalized care plan.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-box">
+            <h2 id="ctaTitle">Ready to Transform Your Look?</h2>
+            <p id="ctaDesc">Contact us today to schedule your first visit and experience the difference.</p>
+            <a href="contact.html" class="hero-btn" id="ctaBtn">Contact Us Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p id="footerText">© 2026 ZeroBoom Demo. This is a template showcase.</p>
+    </footer>
+
+    <script>
+        // Translation Logic
+        const translations = {
+            en: {
+                langText: "فارسی",
+                heroBadge: "✨ Premium Template",
+                heroTitle: "Modern Beauty Clinic",
+                heroDesc: "A sleek, professional, and fully responsive website template designed specifically for medical and beauty clinics to attract more clients.",
+                heroBtn: "Book an Appointment",
+                servicesTitle: "Our Services",
+                servicesSubtitle: "Comprehensive care for your beauty and health",
+                serv1Title: "Skin Care", serv1Desc: "Advanced facial treatments and skin rejuvenation therapies tailored to your unique skin type.",
+                serv2Title: "Laser Therapy", serv2Desc: "State-of-the-art laser hair removal and skin correction with maximum comfort and safety.",
+                serv3Title: "Expert Consultation", serv3Desc: "Free initial consultation with our certified dermatologists to create your personalized care plan.",
+                ctaTitle: "Ready to Transform Your Look?",
+                ctaDesc: "Contact us today to schedule your first visit and experience the difference.",
+                ctaBtn: "Contact Us Now",
+                footerText: "© 2026 ZeroBoom Demo. This is a template showcase.",
+                dir: "ltr", lang: "en"
+            },
+            fa: {
+                langText: "English",
+                heroBadge: "✨ قالب حرفه‌ای",
+                heroTitle: "کلینیک زیبایی مدرن",
+                heroDesc: "یک قالب وب‌سایت شیک، حرفه‌ای و کاملاً واکنش‌گرا که به‌طور خاص برای کلینیک‌های پزشکی و زیبایی جهت جذب مشتریان بیشتر طراحی شده است.",
+                heroBtn: "رزرو نوبت",
+                servicesTitle: "خدمات ما",
+                servicesSubtitle: "مراقبت جامع از زیبایی و سلامت شما",
+                serv1Title: "مراقبت از پوست", serv1Desc: "درمان‌های پیشرفته صورت و جوان‌سازی پوست متناسب با نوع پوست منحصر به فرد شما.",
+                serv2Title: "لیزر درمانی", serv2Desc: "لیزر موهای زائد و اصلاح پوست با جدیدترین دستگاه‌ها با حداکثر راحتی و ایمنی.",
+                serv3Title: "مشاوره تخصصی", serv3Desc: "مشاوره اولیه رایگان با متخصصان پوست و مو برای تدوین برنامه مراقبتی شخصی‌سازی شده شما.",
+                ctaTitle: "آماده تغییر ظاهر خود هستید؟",
+                ctaDesc: "همین امروز با ما تماس بگیرید تا اولین بازدید خود را برنامه‌ریزی کنید و تفاوت را احساس کنید.",
+                ctaBtn: "همین حالا تماس بگیرید",
+                footerText: "© ۲۰۲۶ دمو زیروبام. این یک نمونه قالب است.",
+                dir: "rtl", lang: "fa"
+            }
+        };
+
+        let currentLang = localStorage.getItem('lang') || 'en';
+
+        function applyLanguage(lang) {
+            const t = translations[lang];
+            if (!t) return;
+            const ids = ['langText', 'heroBadge', 'heroTitle', 'heroDesc', 'heroBtn', 'servicesTitle', 'servicesSubtitle', 'serv1Title', 'serv1Desc', 'serv2Title', 'serv2Desc', 'serv3Title', 'serv3Desc', 'ctaTitle', 'ctaDesc', 'ctaBtn', 'footerText'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = t[id];
+            });
+            document.documentElement.lang = t.lang;
+            document.documentElement.dir = t.dir;
+            if (lang === 'fa') document.body.classList.add('fa');
+            else document.body.classList.remove('fa');
+            currentLang = lang;
+        }
+
+        function toggleLanguage() {
+            const newLang = currentLang === 'en' ? 'fa' : 'en';
+            localStorage.setItem('lang', newLang);
+            applyLanguage(newLang);
+        }
+
+        // Initialize language on load
+        applyLanguage(currentLang);
+    </script>
+</body>
+</html>
