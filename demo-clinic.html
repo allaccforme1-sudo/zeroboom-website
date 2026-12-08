@@ -59,21 +59,21 @@
         }
 
         /* === لایه سفید صدفی نیمه‌شفاف روی GIF === */
-        /* === لایه سفید صدفی نیمه‌شفاف روی GIF === */
-body::after {
-    content: '';
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: linear-gradient(
-        180deg,
-        rgba(250, 248, 245, 0.60) 0%,
-        rgba(250, 248, 245, 0.65) 50%,
-        rgba(240, 235, 227, 0.70) 100%
-    );
-    z-index: -1;
-}
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(
+                180deg,
+                rgba(250, 248, 245, 0.88) 0%,
+                rgba(250, 248, 245, 0.92) 50%,
+                rgba(240, 235, 227, 0.95) 100%
+            );
+            z-index: -1;
+        }
 
+        /* === انیمیشن زوم خیلی آروم === */
         @keyframes subtleZoom {
             0% { transform: scale(1); }
             100% { transform: scale(1.08); }
@@ -120,7 +120,7 @@ body::after {
             position: relative;
             z-index: 1;
         }
-        .hero-content { position: relative; z-index: 2; }
+        .hero-content { position: relative; z-index: 1; }
         
         .hero-tag {
             display: inline-block;
@@ -228,6 +228,9 @@ body::after {
             padding: 40px 20px;
             transition: all 0.4s ease;
             position: relative;
+            background: rgba(250, 248, 245, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
         }
         .service-card::after {
             content: '';
@@ -275,7 +278,7 @@ body::after {
             margin: 0 auto;
         }
 
-        /* === Quote Section (پوشاننده GIF) === */
+        /* === Quote Section === */
         .quote-section {
             padding: 100px 20px;
             text-align: center;
@@ -308,11 +311,6 @@ body::after {
             position: relative;
             z-index: 1;
         }
-        body.fa .quote-text {
-            font-family: 'Yekan Bakh', serif;
-            font-style: normal;
-            font-weight: 500;
-        }
         .quote-author {
             font-size: 0.8rem;
             letter-spacing: 3px;
@@ -330,6 +328,11 @@ body::after {
         .cta-box {
             max-width: 700px;
             margin: 0 auto;
+            background: rgba(250, 248, 245, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 60px 40px;
+            border-radius: 15px;
+            border: 1px solid var(--light-line);
         }
         .cta-box h2 {
             font-size: 3rem;
@@ -352,9 +355,9 @@ body::after {
             text-align: center;
             padding: 50px 20px;
             border-top: 1px solid var(--light-line);
-            background: rgba(250, 248, 245, 0.95);
+            background: rgba(240, 235, 227, 0.95);
             position: relative;
-            z-index: 1;
+            z-index: 2;
         }
         .footer-logo {
             font-family: 'Playfair Display', serif;
@@ -390,33 +393,28 @@ body::after {
             .service-card h3 { font-size: 1.4rem; }
             .quote-text { font-size: 1.4rem; }
             .cta-box h2 { font-size: 2rem; }
+            .cta-box { padding: 40px 25px; }
         }
     </style>
 </head>
 <body>
 
-   <!-- Navbar -->
-<nav class="navbar">
-    <a href="index.html" class="nav-logo">LUMI<span>È</span>RE</a>
-    
-    <div style="display: flex; align-items: center; gap: 15px;">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">LUMI<span>È</span>RE</a>
         <button class="lang-switcher" onclick="toggleLanguage()">
             <span id="langText">فا</span>
         </button>
-        
-        <!-- دکمه منوی همبرگری -->
-        <button class="hamburger" id="hamburgerBtn">
-            <span></span><span></span><span></span>
-        </button>
-    </div>
-</nav>
+    </nav>
 
-<!-- منوی کشویی موبایل (دقیقاً زیر nav اضافه کن) -->
-<div class="mobile-menu" id="mobileMenu">
-    <a href="#hero" onclick="closeMenu()">خانه</a>
-    <a href="#services" onclick="closeMenu()">خدمات</a>
-    <a href="#contact" onclick="closeMenu()">تماس</a>
-</div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag" id="heroTag">Premium Beauty Clinic</span>
+            <h1 id="heroTitle">The Art of <em>Timeless</em> Beauty</h1>
+            <p id="heroDesc">Where science meets elegance. Experience personalized treatments crafted to reveal your natural radiance in a sanctuary of pure luxury.</p>
+            <a href="#" class="hero-btn" id="heroBtn">Book Consultation</a>
+        </div>
     </section>
 
     <!-- Services Section -->
