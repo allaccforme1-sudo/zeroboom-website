@@ -399,13 +399,28 @@
 </head>
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar">
-        <a href="index.html" class="nav-logo">LUMI<span>È</span>RE</a>
+   <!-- Navbar -->
+<nav class="navbar">
+    <a href="index.html" class="nav-logo">LUMI<span>È</span>RE</a>
+    
+    <div style="display: flex; align-items: center; gap: 15px;">
         <button class="lang-switcher" onclick="toggleLanguage()">
             <span id="langText">فا</span>
         </button>
-    </nav>
+        
+        <!-- دکمه منوی همبرگری -->
+        <button class="hamburger" id="hamburgerBtn">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- منوی کشویی موبایل (دقیقاً زیر nav اضافه کن) -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#hero" onclick="closeMenu()">خانه</a>
+    <a href="#services" onclick="closeMenu()">خدمات</a>
+    <a href="#contact" onclick="closeMenu()">تماس</a>
+</div>
 
     <!-- Hero Section -->
     <section class="hero">
