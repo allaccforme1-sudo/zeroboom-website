@@ -16,18 +16,7 @@
             min-height: 100vh; overflow-x: hidden;
             transition: font-family 0.3s ease;
         }
-        /* === لایه تیره روی عکس اسلایدر === */
-.slide[style*="background-image"]::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 0;
-}
-.slide[style*="background-image"] > * {
-    position: relative;
-    z-index: 1;
-}
+        
         body.fa { font-family: 'Vazirmatn', 'Tahoma', sans-serif; }
         #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
 
