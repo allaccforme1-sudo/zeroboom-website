@@ -392,6 +392,33 @@
         height: 700px !important;
     }
 }
+        /* === عکس پیش‌نمایش اسلایدر === */
+.slide-preview {
+    margin: 20px 0;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 450px;
+    width: 100%;
+}
+.slide-preview:hover {
+    transform: scale(1.03);
+    transition: transform 0.3s ease;
+}
+.preview-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.slider-container {
+    height: 650px !important;
+}
+@media (max-width: 768px) {
+    .slider-container {
+        height: 700px !important;
+    }
+}
     </style>
 </head>
 <body>
