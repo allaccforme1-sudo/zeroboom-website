@@ -16,6 +16,7 @@
             min-height: 100vh; overflow-x: hidden;
             transition: font-family 0.3s ease;
         }
+        
         body.fa { font-family: 'Vazirmatn', 'Tahoma', sans-serif; }
         #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
 
@@ -66,7 +67,7 @@
             position: relative; z-index: 2; max-width: 1200px; margin: 100px auto 60px; padding: 60px 20px;
         }
         .slider-container {
-            position: relative; width: 100%; height: 600px; border-radius: 20px; overflow: hidden;
+            position: relative; width: 100%; height: 650px; border-radius: 20px; overflow: hidden;
             background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px);
             border: 1px solid rgba(102, 126, 234, 0.2);
         }
@@ -87,27 +88,28 @@
             background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-        .slide-desc { font-size: 1.1rem; color: #cccccc; max-width: 600px; margin-bottom: 15px; line-height: 1.6; }
+        .slide-desc { font-size: 1.1rem; color: #cccccc; max-width: 600px; margin-bottom: 25px; line-height: 1.6; }
         
-        /* === Preview Image === */
+        /* === NEW: Preview Image Styles === */
         .slide-preview {
-            margin: 15px auto;
+            margin: 15px 0;
             border-radius: 15px;
             overflow: hidden;
             border: 2px solid rgba(102, 126, 234, 0.3);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            max-width: 700px;
-            width: 85%;
             transition: transform 0.3s ease;
+            max-width: 600px;
+            width: 100%;
         }
         .slide-preview:hover {
-            transform: scale(1.02);
+            transform: scale(1.05);
         }
         .preview-img {
             width: 100%;
             height: auto;
             display: block;
         }
+        /* === END NEW === */
         
         .slide-btn {
             padding: 12px 35px; font-size: 1rem; font-weight: 600; color: #fff;
@@ -115,7 +117,7 @@
             border: none; border-radius: 50px; cursor: pointer; text-decoration: none;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             display: inline-block;
-            margin-top: 15px;
+            margin-top: auto;
         }
         .slide-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4); }
         .slider-dots {
@@ -381,11 +383,15 @@
             .guarantee-title { font-size: 1.2rem; }
             .footer-content { flex-direction: column; text-align: center; }
             .footer-links { align-items: center; }
-            .slider-container { height: 750px; }
+            .slider-container { height: 600px; }
             .slide-title { font-size: 1.6rem; }
             .slide-desc { font-size: 0.95rem; }
-            .slide-preview { max-width: 95%; }
         }
+        @media (max-width: 768px) {
+    .slider-container {
+        height: 700px !important;
+    }
+}
     </style>
 </head>
 <body>
@@ -506,14 +512,11 @@
         <h2 class="section-title" id="demoTitle">Our Ready-Made Templates</h2>
         <p class="section-subtitle" id="demoSubtitle">Click to view live demos. We can customize these for your business.</p>
         <div class="slider-container">
-            <!-- Slide 1: Clinic -->
-            <div class="slide active">
+            <!-- Slide 1: Clinic (با عکس پیش‌نمایش) -->
+            <div class="slide active" style="background-image: url('preview-clinic.png'); background-size: cover; background-position: center;">
                 <div class="slide-icon">🏥</div>
                 <h3 class="slide-title" id="slide1Title">Beauty Clinic</h3>
                 <p class="slide-desc" id="slide1Desc">Modern design with online booking features.</p>
-                <div class="slide-preview">
-                    <img src="preview-clinic.png" alt="Beauty Clinic Demo" class="preview-img">
-                </div>
                 <a href="demo-clinic.html" class="slide-btn" id="slide1Btn">View Demo</a>
             </div>
             <!-- Slide 2: Real Estate -->
@@ -539,6 +542,17 @@
         </div>
     </div>
     <!-- === END SLIDER SECTION === -->
+    <!-- === بخش تکنولوژی‌ها === -->
+<div style="text-align: center; padding: 40px 20px; max-width: 800px; margin: 0 auto;">
+    <p style="color: #888; font-size: 0.9rem; margin-bottom: 15px;">ساخته شده با تکنولوژی‌های:</p>
+    <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+        <span style="background: rgba(102, 126, 234, 0.1); border: 1px solid rgba(102, 126, 234, 0.3); padding: 8px 20px; border-radius: 20px; color: #667eea; font-size: 0.85rem;">WordPress</span>
+        <span style="background: rgba(240, 147, 251, 0.1); border: 1px solid rgba(240, 147, 251, 0.3); padding: 8px 20px; border-radius: 20px; color: #f093fb; font-size: 0.85rem;">Elementor</span>
+        <span style="background: rgba(102, 126, 234, 0.1); border: 1px solid rgba(102, 126, 234, 0.3); padding: 8px 20px; border-radius: 20px; color: #667eea; font-size: 0.85rem;">HTML/CSS</span>
+        <span style="background: rgba(240, 147, 251, 0.1); border: 1px solid rgba(240, 147, 251, 0.3); padding: 8px 20px; border-radius: 20px; color: #f093fb; font-size: 0.85rem;">JavaScript</span>
+    </div>
+</div>
+<!-- === پایان بخش تکنولوژی‌ها === -->
 
     <div class="contact-section" id="contactCards">
         <h2 class="section-title" id="contactTitle">Get In Touch</h2>
