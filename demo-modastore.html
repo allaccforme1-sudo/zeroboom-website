@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MODA | فروشگاه لباس زنانه</title>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -31,7 +31,7 @@
         .nav-links a:hover { color: #000; }
         .nav-icons { display: flex; gap: 20px; font-size: 1.2rem; cursor: pointer; }
 
-        /* Hero */
+        /* Hero - Special Editorial Style */
         .hero {
             height: 100vh; display: flex; align-items: center; justify-content: center;
             text-align: center; position: relative;
@@ -39,37 +39,57 @@
         }
         .hero::before {
             content: ''; position: absolute; inset: 0;
-            background: rgba(0, 0, 0, 0.2);
+            background: rgba(0, 0, 0, 0.15); /* لایه خیلی ملایم برای خوانایی متن */
         }
         .hero-content { position: relative; z-index: 1; padding: 0 20px; color: #fff; }
-        .hero h1 {
-            font-size: 6rem; letter-spacing: 10px; margin-bottom: 20px;
-            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        
+        .hero-subtitle {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            color: #fff;
+            margin-bottom: 20px;
+            border-top: 1px solid rgba(255,255,255,0.6);
+            border-bottom: 1px solid rgba(255,255,255,0.6);
+            padding: 12px 0;
+            display: inline-block;
         }
-        .hero p { font-size: 1.2rem; margin-bottom: 40px; letter-spacing: 2px; }
+        
+        .hero-title {
+            font-size: 9rem; 
+            font-style: italic;
+            font-weight: 400;
+            letter-spacing: -3px;
+            margin-bottom: 30px;
+            text-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            line-height: 1;
+        }
+
         .btn {
             padding: 15px 45px; background: #fff; color: #000;
-            font-size: 1rem; letter-spacing: 1px; transition: all 0.3s;
-            display: inline-block; border: 2px solid #fff;
+            font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase;
+            transition: all 0.3s; display: inline-block; border: 2px solid #fff;
+            font-weight: 700;
         }
         .btn:hover { background: transparent; color: #fff; }
 
-        /* Categories */
-        .categories { padding: 80px 50px; text-align: center; }
-        .cat-title { font-size: 2rem; margin-bottom: 40px; color: #000; }
+        /* Categories - Increased to 6 */
+        .categories { padding: 100px 50px; text-align: center; }
+        .cat-title { font-size: 2rem; margin-bottom: 10px; color: #000; }
+        .cat-sub { color: #777; margin-bottom: 50px; font-size: 1rem; }
         .cat-grid {
-            display: grid; grid-template-columns: repeat(4, 1fr);
+            display: grid; grid-template-columns: repeat(3, 1fr);
             gap: 20px; max-width: 1200px; margin: 0 auto;
         }
         .cat-item {
-            position: relative; height: 300px; overflow: hidden; cursor: pointer;
+            position: relative; height: 350px; overflow: hidden; cursor: pointer;
         }
-        .cat-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .cat-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
         .cat-item:hover img { transform: scale(1.1); }
         .cat-overlay {
-            position: absolute; inset: 0; background: rgba(0,0,0,0.3);
+            position: absolute; inset: 0; background: rgba(0,0,0,0.2);
             display: flex; align-items: center; justify-content: center;
-            color: #fff; font-size: 1.5rem; font-weight: 700; letter-spacing: 2px;
+            color: #fff; font-size: 1.8rem; font-weight: 700; letter-spacing: 3px;
             transition: background 0.3s;
         }
         .cat-item:hover .cat-overlay { background: rgba(0,0,0,0.5); }
@@ -143,7 +163,8 @@
         @media (max-width: 768px) {
             .nav { padding: 15px 20px; }
             .nav-links { display: none; }
-            .hero h1 { font-size: 3.5rem; letter-spacing: 5px; }
+            .hero-title { font-size: 5rem; letter-spacing: -1px; }
+            .hero-subtitle { font-size: 0.7rem; letter-spacing: 4px; }
             .cat-grid { grid-template-columns: repeat(2, 1fr); }
             .categories, .products, .promo, footer { padding: 60px 20px; }
             .promo h2 { font-size: 2rem; }
@@ -171,15 +192,16 @@
     <!-- Hero -->
     <section class="hero">
         <div class="hero-content">
-            <h1 class="en">MODA</h1>
-            <p>استایل تو، امضای توست</p>
-            <a href="#" class="btn">خرید کالکشن جدید</a>
+            <div class="hero-subtitle">New Collection 2026</div>
+            <h1 class="hero-title en">MODA</h1>
+            <a href="#" class="btn">مشاهده کالکشن</a>
         </div>
     </section>
 
-    <!-- Categories -->
+    <!-- Categories (6 Items) -->
     <section class="categories">
         <h2 class="cat-title">دسته‌بندی‌ها</h2>
+        <p class="cat-sub">استایل مورد علاقه‌ات رو پیدا کن</p>
         <div class="cat-grid">
             <div class="cat-item">
                 <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80" alt="پیراهن">
@@ -196,6 +218,14 @@
             <div class="cat-item">
                 <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="اکسسوری">
                 <div class="cat-overlay">اکسسوری</div>
+            </div>
+            <div class="cat-item">
+                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80" alt="کت و شلوار">
+                <div class="cat-overlay">کت و شلوار</div>
+            </div>
+            <div class="cat-item">
+                <img src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=600&q=80" alt="شال و روسری">
+                <div class="cat-overlay">شال و روسری</div>
             </div>
         </div>
     </section>
