@@ -3,234 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MODA | فروشگاه لباس زنانه</title>
+    <title>GUSTO | رستوران ایتالیایی</title>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Vazirmatn', sans-serif;
-            background: #fdfbf7;
-            color: #2c2c2c;
+            background: #1a1a1a;
+            color: #f5f5dc;
             overflow-x: hidden;
         }
-        .en-font { font-family: 'Playfair Display', serif; }
+        .it { font-family: 'Playfair Display', serif; }
 
         /* Navbar */
-        .navbar {
-            position: fixed; top: 0; width: 100%; padding: 20px 50px;
+        .nav {
+            position: fixed; top: 0; width: 100%; padding: 25px 50px;
             display: flex; justify-content: space-between; align-items: center;
-            background: rgba(253, 251, 247, 0.95); backdrop-filter: blur(10px);
-            z-index: 100; border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            background: rgba(26, 26, 26, 0.95); backdrop-filter: blur(10px);
+            z-index: 100; border-bottom: 1px solid rgba(212, 175, 55, 0.3);
         }
-        .logo {
-            font-size: 2rem; font-weight: 700; letter-spacing: 5px;
-            color: #d4af37;
-        }
-        .nav-links { display: flex; gap: 30px; list-style: none; }
-        .nav-links a {
-            text-decoration: none; color: #2c2c2c; font-size: 0.9rem;
-            transition: color 0.3s;
-        }
-        .nav-links a:hover { color: #d4af37; }
-        .cart-icon {
-            position: relative; cursor: pointer;
-        }
-        .cart-badge {
-            position: absolute; top: -8px; right: -8px;
-            background: #d4af37; color: #fff; border-radius: 50%;
-            width: 18px; height: 18px; font-size: 0.7rem;
-            display: flex; align-items: center; justify-content: center;
-        }
+        .logo { font-size: 1.8rem; color: #d4af37; letter-spacing: 3px; }
+        .nav ul { display: flex; gap: 30px; list-style: none; }
+        .nav a { color: #f5f5dc; text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .nav a:hover { color: #d4af37; }
 
         /* Hero */
         .hero {
             height: 100vh; display: flex; align-items: center; justify-content: center;
             text-align: center; position: relative;
-            background: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80') center/cover;
         }
         .hero::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.3);
+            content: ''; position: absolute; inset: 0;
+            background: rgba(0, 0, 0, 0.6);
         }
-        .hero-content { position: relative; z-index: 1; color: #fff; }
-        .hero-title {
-            font-size: 6rem; font-weight: 700; letter-spacing: 10px;
-            margin-bottom: 20px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        .hero-content { position: relative; z-index: 1; padding: 0 20px; }
+        .hero h1 {
+            font-size: 7rem; color: #d4af37; letter-spacing: 15px;
+            margin-bottom: 20px; text-shadow: 3px 3px 15px rgba(0,0,0,0.8);
         }
-        .hero-subtitle {
-            font-size: 1.5rem; font-weight: 300; letter-spacing: 2px;
-            margin-bottom: 40px;
+        .hero p { font-size: 1.3rem; letter-spacing: 3px; margin-bottom: 40px; }
+        .btn {
+            padding: 15px 45px; background: transparent; color: #d4af37;
+            border: 2px solid #d4af37; text-decoration: none; font-size: 1rem;
+            transition: all 0.3s; display: inline-block;
         }
-        .hero-btn {
-            padding: 15px 40px; background: #d4af37; color: #fff;
-            text-decoration: none; border-radius: 50px; font-size: 1rem;
-            transition: all 0.3s; border: 2px solid #d4af37;
-        }
-        .hero-btn:hover { background: transparent; color: #d4af37; }
+        .btn:hover { background: #d4af37; color: #1a1a1a; }
 
-        /* Collection */
-        .collection { padding: 100px 50px; text-align: center; }
-        .section-title {
-            font-size: 2.5rem; color: #2c2c2c; margin-bottom: 10px;
-        }
-        .section-subtitle {
-            color: #888; margin-bottom: 60px; font-size: 1rem;
-        }
+        /* Menu */
+        .menu { padding: 100px 50px; text-align: center; }
+        .menu h2 { font-size: 3rem; color: #d4af37; margin-bottom: 10px; }
+        .menu .sub { color: #888; margin-bottom: 60px; }
         .grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px; max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px; max-width: 1200px; margin: 0 auto;
         }
-        .card {
-            background: #fff; border-radius: 15px; overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s;
+        .dish {
+            background: #252525; border-radius: 10px; overflow: hidden;
+            transition: transform 0.3s;
         }
-        .card:hover { transform: translateY(-10px); }
-        .card-img { width: 100%; height: 400px; object-fit: cover; }
-        .card-info { padding: 25px; }
-        .card-title { font-size: 1.2rem; margin-bottom: 10px; color: #2c2c2c; }
-        .card-price { color: #d4af37; font-weight: 700; font-size: 1.1rem; }
+        .dish:hover { transform: translateY(-10px); }
+        .dish img { width: 100%; height: 250px; object-fit: cover; }
+        .dish-info { padding: 25px; }
+        .dish h3 { font-size: 1.3rem; margin-bottom: 10px; }
+        .dish .price { color: #d4af37; font-size: 1.2rem; font-weight: 700; }
+        .dish .desc { color: #aaa; font-size: 0.9rem; margin-top: 10px; }
 
-        /* Features */
-        .features {
-            background: #fff; padding: 80px 50px; text-align: center;
+        /* Reservation */
+        .reserve {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                        url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1920&q=80') center/cover;
+            padding: 100px 50px; text-align: center;
         }
-        .features-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px; max-width: 1000px; margin: 0 auto;
+        .reserve h2 { font-size: 3rem; color: #d4af37; margin-bottom: 20px; }
+        .reserve p { margin-bottom: 40px; font-size: 1.1rem; }
+        .form {
+            max-width: 500px; margin: 0 auto;
+            display: flex; flex-direction: column; gap: 15px;
         }
-        .feature-icon {
-            font-size: 3rem; margin-bottom: 20px;
+        .form input {
+            padding: 15px; background: rgba(255,255,255,0.1);
+            border: 1px solid #d4af37; color: #f5f5dc;
+            border-radius: 5px; font-size: 1rem; outline: none;
         }
-        .feature-title {
-            font-size: 1.3rem; margin-bottom: 10px; color: #2c2c2c;
+        .form button {
+            padding: 15px; background: #d4af37; color: #1a1a1a;
+            border: none; border-radius: 5px; font-size: 1rem;
+            cursor: pointer; transition: background 0.3s;
         }
-        .feature-desc {
-            color: #888; font-size: 0.95rem;
-        }
-
-        /* Newsletter */
-        .newsletter {
-            background: linear-gradient(135deg, #f9e4d4 0%, #fdfbf7 100%);
-            padding: 80px 50px; text-align: center;
-        }
-        .newsletter-form {
-            max-width: 500px; margin: 30px auto 0;
-            display: flex; gap: 10px;
-        }
-        .newsletter-input {
-            flex: 1; padding: 15px 20px; border: 2px solid #d4af37;
-            border-radius: 50px; font-size: 1rem; outline: none;
-        }
-        .newsletter-btn {
-            padding: 15px 30px; background: #d4af37; color: #fff;
-            border: none; border-radius: 50px; cursor: pointer;
-            font-size: 1rem; transition: all 0.3s;
-        }
-        .newsletter-btn:hover { background: #b8941f; }
+        .form button:hover { background: #b8941f; }
 
         /* Footer */
-        .footer {
-            background: #2c2c2c; color: #fff; text-align: center;
-            padding: 40px 20px;
+        footer {
+            background: #0f0f0f; padding: 40px 20px; text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
         }
-        .footer p { color: #888; font-size: 0.9rem; }
+        footer p { color: #666; font-size: 0.9rem; }
 
         @media (max-width: 768px) {
-            .hero-title { font-size: 3.5rem; letter-spacing: 5px; }
-            .hero-subtitle { font-size: 1rem; }
-            .navbar { padding: 15px 20px; }
-            .nav-links { display: none; }
-            .collection { padding: 60px 20px; }
-            .features { padding: 60px 20px; }
-            .newsletter { padding: 60px 20px; }
-            .newsletter-form { flex-direction: column; }
+            .hero h1 { font-size: 4rem; letter-spacing: 8px; }
+            .nav { padding: 15px 20px; }
+            .nav ul { display: none; }
+            .menu, .reserve { padding: 60px 20px; }
+            .menu h2, .reserve h2 { font-size: 2rem; }
         }
     </style>
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="logo en-font">MODA</div>
-        <ul class="nav-links">
-            <li><a href="#">خانه</a></li>
-            <li><a href="#">کالکشن</a></li>
+    <nav class="nav">
+        <div class="logo it">GUSTO</div>
+        <ul>
+            <li><a href="#">منو</a></li>
             <li><a href="#">درباره ما</a></li>
+            <li><a href="#">رزرو</a></li>
             <li><a href="#">تماس</a></li>
         </ul>
-        <div class="cart-icon">
-            🛒
-            <span class="cart-badge">3</span>
-        </div>
     </nav>
 
     <section class="hero">
         <div class="hero-content">
-            <h1 class="hero-title en-font">MODA</h1>
-            <p class="hero-subtitle"> elegance meets style</p>
-            <a href="#" class="hero-btn">مشاهده کالکشن جدید</a>
+            <h1 class="it">GUSTO</h1>
+            <p>طعم اصیل ایتالیا در قلب شهر</p>
+            <a href="#menu" class="btn">مشاهده منو</a>
         </div>
     </section>
 
-    <section class="collection">
-        <h2 class="section-title">کالکشن بهاره</h2>
-        <p class="section-subtitle">جدیدترین مدل‌های فصل با طراحی‌های منحصر به فرد</p>
+    <section class="menu" id="menu">
+        <h2 class="it">منوی ویژه</h2>
+        <p class="sub">غذاهای دست‌ساز با بهترین مواد اولیه</p>
         <div class="grid">
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80" alt="لباس 1" class="card-img">
-                <div class="card-info">
-                    <h3 class="card-title">پیراهن مجلسی صورتی</h3>
-                    <p class="card-price">۲,۵۰۰,۰۰۰ تومان</p>
+            <div class="dish">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" alt="پیتزا">
+                <div class="dish-info">
+                    <h3>پیتزا مارگاریتا</h3>
+                    <p class="price">۴۵۰,۰۰۰ تومان</p>
+                    <p class="desc">گوجه تازه، موزارلا، ریحان</p>
                 </div>
             </div>
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=600&q=80" alt="لباس 2" class="card-img">
-                <div class="card-info">
-                    <h3 class="card-title">کت و شلوار زنانه</h3>
-                    <p class="card-price">۳,۸۰۰,۰۰۰ تومان</p>
+            <div class="dish">
+                <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80" alt="پاستا">
+                <div class="dish-info">
+                    <h3>پاستا آلفردو</h3>
+                    <p class="price">۳۸۰,۰۰۰ تومان</p>
+                    <p class="desc">خامه، پارمزان، قارچ</p>
                 </div>
             </div>
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" alt="لباس 3" class="card-img">
-                <div class="card-info">
-                    <h3 class="card-title">دامن بلند گلدار</h3>
-                    <p class="card-price">۱,۹۰۰,۰۰۰ تومان</p>
+            <div class="dish">
+                <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80" alt="ریزوتو">
+                <div class="dish-info">
+                    <h3>ریزوتو قارچ</h3>
+                    <p class="price">۵۲۰,۰۰۰ تومان</p>
+                    <p class="desc">برنج آربوریو، قارچ جنگلی</p>
+                </div>
+            </div>
+            <div class="dish">
+                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80" alt="دسر">
+                <div class="dish-info">
+                    <h3>تیرامیسو</h3>
+                    <p class="price">۲۸۰,۰۰۰ تومان</p>
+                    <p class="desc">دسر کلاسیک ایتالیایی</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="features">
-        <div class="features-grid">
-            <div>
-                <div class="feature-icon">🚚</div>
-                <h3 class="feature-title">ارسال رایگان</h3>
-                <p class="feature-desc">برای خریدهای بالای ۵ میلیون تومان</p>
-            </div>
-            <div>
-                <div class="feature-icon">💎</div>
-                <h3 class="feature-title">کیفیت تضمینی</h3>
-                <p class="feature-desc">بهترین پارچه‌ها و دوخت</p>
-            </div>
-            <div>
-                <div class="feature-icon">🔄</div>
-                <h3 class="feature-title">بازگشت آسان</h3>
-                <p class="feature-desc">تا ۷ روز پس از خرید</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="newsletter">
-        <h2 class="section-title">عضویت در خبرنامه</h2>
-        <p class="section-subtitle">از جدیدترین کالکشن‌ها و تخفیف‌ها باخبر شوید</p>
-        <form class="newsletter-form">
-            <input type="email" placeholder="ایمیل خود را وارد کنید" class="newsletter-input">
-            <button type="submit" class="newsletter-btn">عضویت</button>
+    <section class="reserve">
+        <h2 class="it">رزرو میز</h2>
+        <p>برای تجربه‌ای به‌یادماندنی، میز خود را رزرو کنید</p>
+        <form class="form">
+            <input type="text" placeholder="نام و نام خانوادگی">
+            <input type="tel" placeholder="شماره تماس">
+            <input type="date">
+            <input type="number" placeholder="تعداد نفرات" min="1" max="20">
+            <button type="submit">رزرو میز</button>
         </form>
     </section>
 
-    <footer class="footer">
-        <p>© 2026 MODA. تمامی حقوق محفوظ است.</p>
+    <footer>
+        <p>© 2026 GUSTO Ristorante. تمامی حقوق محفوظ است.</p>
     </footer>
 
 </body>
