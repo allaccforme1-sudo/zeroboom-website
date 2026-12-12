@@ -3,186 +3,170 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GUSTO | رستوران ایتالیایی</title>
+    <title>MODA | فروشگاه لباس زنانه</title>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Vazirmatn', sans-serif;
-            background: #1a1a1a;
-            color: #f5f5dc;
+            background: #fafafa;
+            color: #222;
             overflow-x: hidden;
         }
-        .it { font-family: 'Playfair Display', serif; }
+        .en { font-family: 'Playfair Display', serif; }
 
         /* Navbar */
         .nav {
-            position: fixed; top: 0; width: 100%; padding: 25px 50px;
+            position: fixed; top: 0; width: 100%; padding: 20px 50px;
             display: flex; justify-content: space-between; align-items: center;
-            background: rgba(26, 26, 26, 0.95); backdrop-filter: blur(10px);
-            z-index: 100; border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+            z-index: 100; border-bottom: 1px solid #eee;
         }
-        .logo { font-size: 1.8rem; color: #d4af37; letter-spacing: 3px; }
+        .logo { font-size: 1.8rem; color: #000; letter-spacing: 4px; font-weight: 700; }
         .nav ul { display: flex; gap: 30px; list-style: none; }
-        .nav a { color: #f5f5dc; text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
-        .nav a:hover { color: #d4af37; }
+        .nav a { color: #555; text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .nav a:hover { color: #000; }
 
         /* Hero */
         .hero {
             height: 100vh; display: flex; align-items: center; justify-content: center;
             text-align: center; position: relative;
-            background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80') center/cover;
+            background: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1920&q=80') center/cover;
         }
         .hero::before {
             content: ''; position: absolute; inset: 0;
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(255, 255, 255, 0.2);
         }
         .hero-content { position: relative; z-index: 1; padding: 0 20px; }
         .hero h1 {
-            font-size: 7rem; color: #d4af37; letter-spacing: 15px;
-            margin-bottom: 20px; text-shadow: 3px 3px 15px rgba(0,0,0,0.8);
+            font-size: 6rem; color: #000; letter-spacing: 10px;
+            margin-bottom: 20px;
         }
-        .hero p { font-size: 1.3rem; letter-spacing: 3px; margin-bottom: 40px; }
+        .hero p { font-size: 1.2rem; color: #333; margin-bottom: 40px; letter-spacing: 2px; }
         .btn {
-            padding: 15px 45px; background: transparent; color: #d4af37;
-            border: 2px solid #d4af37; text-decoration: none; font-size: 1rem;
+            padding: 15px 45px; background: #000; color: #fff;
+            text-decoration: none; font-size: 1rem; letter-spacing: 1px;
             transition: all 0.3s; display: inline-block;
         }
-        .btn:hover { background: #d4af37; color: #1a1a1a; }
+        .btn:hover { background: #333; transform: translateY(-3px); }
 
-        /* Menu */
-        .menu { padding: 100px 50px; text-align: center; }
-        .menu h2 { font-size: 3rem; color: #d4af37; margin-bottom: 10px; }
-        .menu .sub { color: #888; margin-bottom: 60px; }
+        /* Collection */
+        .collection { padding: 100px 50px; text-align: center; }
+        .collection h2 { font-size: 2.5rem; margin-bottom: 10px; color: #000; }
+        .collection .sub { color: #777; margin-bottom: 60px; font-size: 1rem; }
         .grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 30px; max-width: 1200px; margin: 0 auto;
         }
-        .dish {
-            background: #252525; border-radius: 10px; overflow: hidden;
-            transition: transform 0.3s;
+        .card {
+            background: #fff; border-radius: 5px; overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: transform 0.3s;
         }
-        .dish:hover { transform: translateY(-10px); }
-        .dish img { width: 100%; height: 250px; object-fit: cover; }
-        .dish-info { padding: 25px; }
-        .dish h3 { font-size: 1.3rem; margin-bottom: 10px; }
-        .dish .price { color: #d4af37; font-size: 1.2rem; font-weight: 700; }
-        .dish .desc { color: #aaa; font-size: 0.9rem; margin-top: 10px; }
+        .card:hover { transform: translateY(-10px); }
+        .card img { width: 100%; height: 350px; object-fit: cover; }
+        .card-info { padding: 20px; }
+        .card h3 { font-size: 1.1rem; margin-bottom: 10px; color: #222; }
+        .card .price { color: #888; font-size: 1rem; }
 
-        /* Reservation */
-        .reserve {
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
-                        url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1920&q=80') center/cover;
-            padding: 100px 50px; text-align: center;
+        /* Features */
+        .features {
+            background: #fff; padding: 80px 50px; text-align: center;
+            border-top: 1px solid #eee; border-bottom: 1px solid #eee;
         }
-        .reserve h2 { font-size: 3rem; color: #d4af37; margin-bottom: 20px; }
-        .reserve p { margin-bottom: 40px; font-size: 1.1rem; }
-        .form {
-            max-width: 500px; margin: 0 auto;
-            display: flex; flex-direction: column; gap: 15px;
+        .feat-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px; max-width: 1000px; margin: 0 auto;
         }
-        .form input {
-            padding: 15px; background: rgba(255,255,255,0.1);
-            border: 1px solid #d4af37; color: #f5f5dc;
-            border-radius: 5px; font-size: 1rem; outline: none;
-        }
-        .form button {
-            padding: 15px; background: #d4af37; color: #1a1a1a;
-            border: none; border-radius: 5px; font-size: 1rem;
-            cursor: pointer; transition: background 0.3s;
-        }
-        .form button:hover { background: #b8941f; }
+        .feat-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .feat-title { font-size: 1.1rem; margin-bottom: 10px; color: #000; }
+        .feat-desc { color: #777; font-size: 0.9rem; }
 
         /* Footer */
         footer {
-            background: #0f0f0f; padding: 40px 20px; text-align: center;
-            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            background: #000; color: #fff; text-align: center;
+            padding: 40px 20px;
         }
-        footer p { color: #666; font-size: 0.9rem; }
+        footer p { color: #888; font-size: 0.9rem; }
 
         @media (max-width: 768px) {
-            .hero h1 { font-size: 4rem; letter-spacing: 8px; }
+            .hero h1 { font-size: 3.5rem; letter-spacing: 5px; }
             .nav { padding: 15px 20px; }
             .nav ul { display: none; }
-            .menu, .reserve { padding: 60px 20px; }
-            .menu h2, .reserve h2 { font-size: 2rem; }
+            .collection, .features { padding: 60px 20px; }
         }
     </style>
 </head>
 <body>
 
     <nav class="nav">
-        <div class="logo it">GUSTO</div>
+        <div class="logo en">MODA</div>
         <ul>
-            <li><a href="#">منو</a></li>
+            <li><a href="#">خانه</a></li>
+            <li><a href="#">کالکشن</a></li>
             <li><a href="#">درباره ما</a></li>
-            <li><a href="#">رزرو</a></li>
             <li><a href="#">تماس</a></li>
         </ul>
     </nav>
 
     <section class="hero">
         <div class="hero-content">
-            <h1 class="it">GUSTO</h1>
-            <p>طعم اصیل ایتالیا در قلب شهر</p>
-            <a href="#menu" class="btn">مشاهده منو</a>
+            <h1 class="en">MODA</h1>
+            <p>استایل تو، امضای توست</p>
+            <a href="#" class="btn">خرید کالکشن جدید</a>
         </div>
     </section>
 
-    <section class="menu" id="menu">
-        <h2 class="it">منوی ویژه</h2>
-        <p class="sub">غذاهای دست‌ساز با بهترین مواد اولیه</p>
+    <section class="collection">
+        <h2>کالکشن بهاره</h2>
+        <p class="sub">جدیدترین ترندهای فصل با کیفیت بی‌نظیر</p>
         <div class="grid">
-            <div class="dish">
-                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" alt="پیتزا">
-                <div class="dish-info">
-                    <h3>پیتزا مارگاریتا</h3>
-                    <p class="price">۴۵۰,۰۰۰ تومان</p>
-                    <p class="desc">گوجه تازه، موزارلا، ریحان</p>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" alt="لباس 1">
+                <div class="card-info">
+                    <h3>پیراهن مجلسی مینیمال</h3>
+                    <p class="price">۲,۵۰۰,۰۰۰ تومان</p>
                 </div>
             </div>
-            <div class="dish">
-                <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80" alt="پاستا">
-                <div class="dish-info">
-                    <h3>پاستا آلفردو</h3>
-                    <p class="price">۳۸۰,۰۰۰ تومان</p>
-                    <p class="desc">خامه، پارمزان، قارچ</p>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=600&q=80" alt="لباس 2">
+                <div class="card-info">
+                    <h3>کت تک زنانه مشکی</h3>
+                    <p class="price">۳,۸۰۰,۰۰۰ تومان</p>
                 </div>
             </div>
-            <div class="dish">
-                <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80" alt="ریزوتو">
-                <div class="dish-info">
-                    <h3>ریزوتو قارچ</h3>
-                    <p class="price">۵۲۰,۰۰۰ تومان</p>
-                    <p class="desc">برنج آربوریو، قارچ جنگلی</p>
-                </div>
-            </div>
-            <div class="dish">
-                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80" alt="دسر">
-                <div class="dish-info">
-                    <h3>تیرامیسو</h3>
-                    <p class="price">۲۸۰,۰۰۰ تومان</p>
-                    <p class="desc">دسر کلاسیک ایتالیایی</p>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1550614000-4b9519e02a48?auto=format&fit=crop&w=600&q=80" alt="لباس 3">
+                <div class="card-info">
+                    <h3>شومیز ابریشمی</h3>
+                    <p class="price">۱,۹۰۰,۰۰۰ تومان</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="reserve">
-        <h2 class="it">رزرو میز</h2>
-        <p>برای تجربه‌ای به‌یادماندنی، میز خود را رزرو کنید</p>
-        <form class="form">
-            <input type="text" placeholder="نام و نام خانوادگی">
-            <input type="tel" placeholder="شماره تماس">
-            <input type="date">
-            <input type="number" placeholder="تعداد نفرات" min="1" max="20">
-            <button type="submit">رزرو میز</button>
-        </form>
+    <section class="features">
+        <div class="feat-grid">
+            <div>
+                <div class="feat-icon">🚚</div>
+                <h3 class="feat-title">ارسال رایگان</h3>
+                <p class="feat-desc">برای خریدهای بالای ۲ میلیون</p>
+            </div>
+            <div>
+                <div class="feat-icon">💎</div>
+                <h3 class="feat-title">ضمانت اصالت</h3>
+                <p class="feat-desc">تضمین کیفیت پارچه و دوخت</p>
+            </div>
+            <div>
+                <div class="feat-icon">🔄</div>
+                <h3 class="feat-title">بازگشت آسان</h3>
+                <p class="feat-desc">تا ۷ روز پس از خرید</p>
+            </div>
+        </div>
     </section>
 
     <footer>
-        <p>© 2026 GUSTO Ristorante. تمامی حقوق محفوظ است.</p>
+        <p>© 2026 MODA Fashion. تمامی حقوق محفوظ است.</p>
     </footer>
 
 </body>
