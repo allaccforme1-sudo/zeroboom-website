@@ -392,59 +392,6 @@
         height: 700px !important;
     }
 }
-        /* === عکس پیش‌نمایش اسلایدر === */
-.slide-preview {
-    margin: 20px 0;
-    border-radius: 15px;
-    overflow: hidden;
-    border: 2px solid rgba(102, 126, 234, 0.3);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    max-width: 450px;
-    width: 100%;
-}
-.slide-preview:hover {
-    transform: scale(1.03);
-    transition: transform 0.3s ease;
-}
-.preview-img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-.slider-container {
-    height: 650px !important;
-}
-@media (max-width: 768px) {
-    .slider-container {
-        height: 700px !important;
-    }
-}
-        /* === تنظیمات جدید اسلایدر === */
-.slider-container {
-    height: 550px !important;
-}
-.slide-preview {
-    margin: 20px auto;
-    border-radius: 15px;
-    overflow: hidden;
-    border: 2px solid rgba(102, 126, 234, 0.3);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    max-width: 750px !important;
-    width: 90%;
-}
-.preview-img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-@media (max-width: 768px) {
-    .slider-container {
-        height: 700px !important;
-    }
-    .slide-preview {
-        max-width: 95% !important;
-    }
-}
     </style>
 </head>
 <body>
@@ -566,21 +513,12 @@
         <p class="section-subtitle" id="demoSubtitle">Click to view live demos. We can customize these for your business.</p>
         <div class="slider-container">
             <!-- Slide 1: Clinic (با عکس پیش‌نمایش) -->
-           <!-- Slide 1: Clinic -->
-<!-- Slide 1: Clinic -->
-<div class="slide active">
-    <div class="slide-icon">🏥</div>
-    <h3 class="slide-title" id="slide1Title">کلینیک زیبایی</h3>
-    <p class="slide-desc" id="slide1Desc">طراحی مدرن همراه با قابلیت رزرو آنلاین.</p>
-    <div class="slide-preview">
-        <img src="preview-clinic.png" alt="Beauty Clinic Demo" class="preview-img">
-    </div>
-    <a href="demo-clinic.html" class="slide-btn" id="slide1Btn">مشاهده دمو</a>
-</div>
-    
-    <!-- دکمه -->
-    <a href="demo-clinic.html" class="slide-btn" id="slide1Btn">مشاهده دمو</a>
-</div>
+            <div class="slide active" style="background-image: url('preview-clinic.png'); background-size: cover; background-position: center;">
+                <div class="slide-icon">🏥</div>
+                <h3 class="slide-title" id="slide1Title">Beauty Clinic</h3>
+                <p class="slide-desc" id="slide1Desc">Modern design with online booking features.</p>
+                <a href="demo-clinic.html" class="slide-btn" id="slide1Btn">View Demo</a>
+            </div>
             <!-- Slide 2: Real Estate -->
             <div class="slide">
                 <div class="slide-icon">🏠</div>
