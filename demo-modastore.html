@@ -7,11 +7,18 @@
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-main: #f5ebe0;
+            --bg-sec: #e3d5ca;
+            --text-dark: #5c4d3c;
+            --accent: #d4a373;
+            --accent-dark: #8b6f47;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Vazirmatn', sans-serif;
-            background: #f8f5f0;
-            color: #2c2c2c;
+            background: var(--bg-main);
+            color: var(--text-dark);
             overflow-x: hidden;
         }
         .en { font-family: 'Playfair Display', serif; }
@@ -22,13 +29,13 @@
         .nav {
             position: fixed; top: 0; width: 100%; padding: 20px 50px;
             display: flex; justify-content: space-between; align-items: center;
-            background: rgba(248, 245, 240, 0.95); backdrop-filter: blur(10px);
-            z-index: 100; border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+            background: rgba(245, 235, 224, 0.8); backdrop-filter: blur(15px);
+            z-index: 100; border-bottom: 1px solid rgba(212, 163, 115, 0.3);
         }
-        .logo { font-size: 1.8rem; color: #2c2c2c; letter-spacing: 4px; font-weight: 700; }
+        .logo { font-size: 1.8rem; color: var(--accent-dark); letter-spacing: 4px; font-weight: 700; }
         .nav-links { display: flex; gap: 30px; }
-        .nav-links a { color: #555; font-size: 0.9rem; transition: color 0.3s; }
-        .nav-links a:hover { color: #c9a96e; }
+        .nav-links a { color: var(--text-dark); font-size: 0.9rem; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
         .nav-icons { display: flex; gap: 20px; font-size: 1.2rem; cursor: pointer; }
 
         /* Hero */
@@ -39,54 +46,71 @@
         }
         .hero::before {
             content: ''; position: absolute; inset: 0;
-            background: rgba(0, 0, 0, 0.15);
+            background: rgba(44, 30, 20, 0.2);
         }
-        .hero-content { position: relative; z-index: 1; padding: 0 20px; color: #fff; }
         
+        /* Glassmorphism Text Box */
+        .hero-content { 
+            position: relative; z-index: 1; 
+            padding: 50px 70px; 
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            animation: fadeInUp 1.2s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         .hero-subtitle {
             font-size: 0.9rem;
             text-transform: uppercase;
-            letter-spacing: 8px;
+            letter-spacing: 6px;
             color: #fff;
             margin-bottom: 20px;
-            border-top: 1px solid rgba(255,255,255,0.6);
-            border-bottom: 1px solid rgba(255,255,255,0.6);
-            padding: 12px 0;
+            border-top: 1px solid rgba(255,255,255,0.5);
+            border-bottom: 1px solid rgba(255,255,255,0.5);
+            padding: 10px 0;
             display: inline-block;
         }
         
         .hero-title {
-            font-size: 9rem; 
+            font-size: 8rem; 
             font-style: italic;
             font-weight: 400;
-            letter-spacing: -3px;
+            color: #fff;
+            letter-spacing: -2px;
             margin-bottom: 30px;
-            text-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            text-shadow: 0 5px 20px rgba(0,0,0,0.3);
             line-height: 1;
         }
 
         .btn {
-            padding: 15px 45px; background: #fff; color: #2c2c2c;
+            padding: 15px 45px; background: rgba(255,255,255,0.2); color: #fff;
             font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase;
-            transition: all 0.3s; display: inline-block; border: 2px solid #fff;
-            font-weight: 700;
+            transition: all 0.3s; display: inline-block; border: 1px solid #fff;
+            font-weight: 700; backdrop-filter: blur(5px);
         }
-        .btn:hover { background: transparent; color: #fff; }
+        .btn:hover { background: #fff; color: var(--accent-dark); }
 
-        /* Marquee - NEW */
+        /* Marquee */
         .marquee {
-            background: #2c2c2c;
-            color: #c9a96e;
-            padding: 20px 0;
+            background: var(--accent-dark);
+            color: var(--bg-main);
+            padding: 15px 0;
             overflow: hidden;
             white-space: nowrap;
         }
         .marquee-content {
             display: inline-block;
-            animation: marquee 20s linear infinite;
+            animation: marquee 25s linear infinite;
         }
         .marquee-content span {
-            font-size: 1.1rem;
+            font-size: 1rem;
             letter-spacing: 3px;
             margin: 0 40px;
             text-transform: uppercase;
@@ -96,188 +120,149 @@
             100% { transform: translateX(-50%); }
         }
 
-        /* Categories */
+        /* Categories - CIRCULAR */
         .categories { padding: 100px 50px; text-align: center; }
-        .cat-title { font-size: 2rem; margin-bottom: 10px; color: #2c2c2c; }
-        .cat-sub { color: #777; margin-bottom: 50px; font-size: 1rem; }
+        .cat-title { font-size: 2.5rem; margin-bottom: 10px; color: var(--accent-dark); font-style: italic; }
+        .cat-sub { color: var(--accent); margin-bottom: 60px; font-size: 1rem; letter-spacing: 1px; }
         .cat-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr);
-            gap: 20px; max-width: 1200px; margin: 0 auto;
+            display: flex; flex-wrap: wrap; justify-content: center;
+            gap: 40px; max-width: 1200px; margin: 0 auto;
         }
         .cat-item {
-            position: relative; height: 350px; overflow: hidden; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center;
+            cursor: pointer; transition: transform 0.3s;
+        }
+        .cat-item:hover { transform: translateY(-10px); }
+        .cat-img-box {
+            width: 200px; height: 200px; border-radius: 50%; overflow: hidden;
+            border: 3px solid var(--accent);
+            box-shadow: 0 10px 30px rgba(139, 111, 71, 0.2);
+            transition: all 0.4s;
+        }
+        .cat-item:hover .cat-img-box {
+            border-color: var(--accent-dark);
+            box-shadow: 0 15px 40px rgba(139, 111, 71, 0.4);
         }
         .cat-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
-        .cat-item:hover img { transform: scale(1.1); }
-        .cat-overlay {
-            position: absolute; inset: 0; background: rgba(0,0,0,0.2);
-            display: flex; align-items: center; justify-content: center;
-            color: #fff; font-size: 1.8rem; font-weight: 700; letter-spacing: 3px;
-            transition: background 0.3s;
+        .cat-item:hover img { transform: scale(1.15); }
+        .cat-name {
+            margin-top: 20px; font-size: 1.2rem; font-weight: 700; color: var(--text-dark);
+            letter-spacing: 1px;
         }
-        .cat-item:hover .cat-overlay { background: rgba(0,0,0,0.5); }
 
         /* Products */
-        .products { padding: 80px 50px; text-align: center; background: #f0ebe3; }
-        .prod-title { font-size: 2rem; margin-bottom: 10px; color: #2c2c2c; }
-        .prod-sub { color: #777; margin-bottom: 50px; }
+        .products { padding: 80px 50px; text-align: center; background: var(--bg-sec); }
+        .prod-title { font-size: 2.5rem; margin-bottom: 10px; color: var(--accent-dark); font-style: italic; }
+        .prod-sub { color: var(--accent); margin-bottom: 50px; }
         .prod-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 30px; max-width: 1200px; margin: 0 auto;
         }
         .prod-card {
-            background: #fdfbf8; position: relative; overflow: hidden;
+            background: var(--bg-main); position: relative; overflow: hidden;
             text-align: right; transition: transform 0.3s, box-shadow 0.3s;
-            border: 1px solid rgba(201, 169, 110, 0.2);
+            border-radius: 15px; border: 1px solid rgba(212, 163, 115, 0.2);
         }
         .prod-card:hover { 
             transform: translateY(-5px); 
-            box-shadow: 0 15px 40px rgba(201, 169, 110, 0.15);
+            box-shadow: 0 15px 40px rgba(139, 111, 71, 0.15);
         }
-        .prod-img-box { position: relative; overflow: hidden; }
+        .prod-img-box { position: relative; overflow: hidden; border-radius: 15px 15px 0 0; }
         .prod-card img { width: 100%; height: 350px; object-fit: cover; }
         .badge {
             position: absolute; top: 15px; right: 15px;
-            background: #2c2c2c; color: #c9a96e; padding: 5px 12px;
-            font-size: 0.8rem; letter-spacing: 1px;
+            background: var(--accent-dark); color: #fff; padding: 5px 12px;
+            font-size: 0.8rem; letter-spacing: 1px; border-radius: 20px;
         }
-        .badge.sale { background: #c9a96e; color: #fff; }
+        .badge.sale { background: #c27a59; }
         .add-btn {
             position: absolute; bottom: 0; left: 0; width: 100%;
-            background: #2c2c2c; color: #c9a96e; padding: 15px;
+            background: var(--accent-dark); color: #fff; padding: 15px;
             text-align: center; transform: translateY(100%); transition: transform 0.3s;
             cursor: pointer; font-size: 0.9rem; letter-spacing: 1px;
         }
         .prod-card:hover .add-btn { transform: translateY(0); }
         .prod-info { padding: 20px; }
-        .prod-info h3 { font-size: 1.1rem; margin-bottom: 10px; color: #2c2c2c; }
-        .prod-info .price { color: #c9a96e; font-weight: 700; font-size: 1.1rem; }
+        .prod-info h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--text-dark); }
+        .prod-info .price { color: var(--accent-dark); font-weight: 700; font-size: 1.1rem; }
         .prod-info .old-price { color: #999; text-decoration: line-through; font-size: 0.9rem; margin-left: 10px; }
 
-        /* Editorial Section - NEW */
+        /* Editorial Section */
         .editorial {
             padding: 120px 50px;
-            background: #f8f5f0;
+            background: var(--bg-main);
             text-align: center;
-            position: relative;
         }
         .editorial-content {
-            max-width: 900px;
+            max-width: 800px;
             margin: 0 auto;
             padding: 60px;
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(201, 169, 110, 0.3);
-            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 163, 115, 0.4);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(139, 111, 71, 0.1);
             animation: fadeInUp 1s ease-out;
         }
-        .editorial-content:hover {
-            border-color: rgba(201, 169, 110, 0.6);
-            box-shadow: 0 20px 60px rgba(201, 169, 110, 0.1);
-        }
         .editorial-quote {
-            font-size: 3rem;
+            font-size: 2.5rem;
             font-style: italic;
-            color: #2c2c2c;
+            color: var(--accent-dark);
             margin-bottom: 30px;
-            line-height: 1.4;
+            line-height: 1.5;
         }
         .editorial-author {
             font-size: 1rem;
-            color: #c9a96e;
+            color: var(--accent);
             letter-spacing: 3px;
             text-transform: uppercase;
+            font-weight: 700;
         }
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Testimonials - NEW */
-        .testimonials {
-            padding: 100px 50px;
-            background: #2c2c2c;
-            color: #fff;
-            text-align: center;
-        }
-        .testimonials h2 {
-            font-size: 2rem;
-            margin-bottom: 50px;
-            color: #c9a96e;
-        }
-        .test-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .test-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(201, 169, 110, 0.2);
-            padding: 40px 30px;
-            border-radius: 10px;
-            transition: all 0.3s;
-            animation: fadeInUp 1s ease-out;
-        }
-        .test-card:hover {
-            border-color: rgba(201, 169, 110, 0.5);
-            transform: translateY(-5px);
-        }
-        .test-stars { color: #c9a96e; font-size: 1.2rem; margin-bottom: 20px; }
-        .test-text { font-size: 1rem; line-height: 1.8; margin-bottom: 20px; color: #ddd; }
-        .test-name { color: #c9a96e; font-weight: 700; letter-spacing: 2px; }
 
         /* Promo Banner */
         .promo {
-            background: url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            background: url('https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
             padding: 100px 50px; text-align: center; position: relative;
         }
         .promo::before {
-            content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.6);
+            content: ''; position: absolute; inset: 0; background: rgba(44, 30, 20, 0.7);
         }
         .promo-content { position: relative; z-index: 1; color: #fff; }
-        .promo h2 { font-size: 3rem; margin-bottom: 20px; letter-spacing: 3px; color: #c9a96e; }
+        .promo h2 { font-size: 3.5rem; margin-bottom: 20px; letter-spacing: 3px; color: var(--accent); font-style: italic; }
         .promo p { font-size: 1.2rem; margin-bottom: 30px; }
         .promo-code {
-            display: inline-block; background: #fff; color: #2c2c2c;
+            display: inline-block; background: rgba(255,255,255,0.1); color: var(--accent);
             padding: 10px 25px; font-size: 1.2rem; font-weight: 700;
-            letter-spacing: 3px; border: 2px dashed #c9a96e;
+            letter-spacing: 3px; border: 2px dashed var(--accent); backdrop-filter: blur(5px);
         }
 
         /* Footer */
         footer {
-            background: #1a1a1a; color: #fff; padding: 80px 50px 30px;
+            background: var(--text-dark); color: #fff; padding: 80px 50px 30px;
         }
         .footer-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 40px; max-width: 1200px; margin: 0 auto 50px;
         }
-        .footer-col h4 { font-size: 1.2rem; margin-bottom: 20px; color: #c9a96e; }
-        .footer-col p, .footer-col a { color: #888; font-size: 0.9rem; line-height: 2; display: block; transition: color 0.3s; }
-        .footer-col a:hover { color: #c9a96e; }
+        .footer-col h4 { font-size: 1.2rem; margin-bottom: 20px; color: var(--accent); font-style: italic; }
+        .footer-col p, .footer-col a { color: #d5c5b5; font-size: 0.9rem; line-height: 2; display: block; transition: color 0.3s; }
+        .footer-col a:hover { color: var(--accent); }
         .footer-bottom {
-            text-align: center; border-top: 1px solid #333; padding-top: 30px;
-            color: #555; font-size: 0.85rem;
+            text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px;
+            color: #888; font-size: 0.85rem;
         }
 
         @media (max-width: 768px) {
             .nav { padding: 15px 20px; }
             .nav-links { display: none; }
-            .hero-title { font-size: 5rem; letter-spacing: -1px; }
-            .hero-subtitle { font-size: 0.7rem; letter-spacing: 4px; }
-            .cat-grid { grid-template-columns: repeat(2, 1fr); }
-            .categories, .products, .promo, footer, .editorial, .testimonials { padding: 60px 20px; }
-            .promo h2 { font-size: 2rem; }
-            .editorial-quote { font-size: 2rem; }
+            .hero-content { padding: 30px 20px; }
+            .hero-title { font-size: 5rem; }
+            .categories, .products, .promo, footer, .editorial { padding: 60px 20px; }
+            .cat-img-box { width: 140px; height: 140px; }
+            .editorial-quote { font-size: 1.8rem; }
             .editorial-content { padding: 30px 20px; }
+            .promo h2 { font-size: 2.5rem; }
         }
     </style>
 </head>
@@ -288,7 +273,7 @@
         <div class="logo en">MODA</div>
         <ul class="nav-links">
             <li><a href="#">خانه</a></li>
-            <li><a href="#">کالکشن</a></li>
+            <li><a href="#">کالکشن پاییز</a></li>
             <li><a href="#">درباره ما</a></li>
             <li><a href="#">تماس</a></li>
         </ul>
@@ -302,63 +287,63 @@
     <!-- Hero -->
     <section class="hero">
         <div class="hero-content">
-            <div class="hero-subtitle">New Collection 2026</div>
+            <div class="hero-subtitle">Autumn Collection 2026</div>
             <h1 class="hero-title en">MODA</h1>
             <a href="#" class="btn">مشاهده کالکشن</a>
         </div>
     </section>
 
-    <!-- Marquee - NEW -->
+    <!-- Marquee -->
     <div class="marquee">
         <div class="marquee-content">
+            <span>🍂 کالکشن پاییزی</span>
             <span>✨ ارسال رایگان</span>
             <span>💎 کیفیت تضمینی</span>
             <span>🔄 بازگشت آسان</span>
             <span>🎁 هدیه ویژه</span>
-            <span>⭐ پشتیبانی ۲۴ ساعته</span>
+            <span>🍂 کالکشن پاییزی</span>
             <span>✨ ارسال رایگان</span>
             <span>💎 کیفیت تضمینی</span>
             <span>🔄 بازگشت آسان</span>
             <span>🎁 هدیه ویژه</span>
-            <span>⭐ پشتیبانی ۲۴ ساعته</span>
         </div>
     </div>
 
-    <!-- Categories -->
+    <!-- Categories (Circular) -->
     <section class="categories">
-        <h2 class="cat-title">دسته‌بندی‌ها</h2>
-        <p class="cat-sub">استایل مورد علاقه‌ات رو پیدا کن</p>
+        <h2 class="cat-title en">Categories</h2>
+        <p class="cat-sub">استایل پاییزی مورد علاقه‌ات رو پیدا کن</p>
         <div class="cat-grid">
             <div class="cat-item">
-                <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80" alt="پیراهن">
-                <div class="cat-overlay">پیراهن</div>
+                <div class="cat-img-box"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=400&q=80" alt="پیراهن"></div>
+                <div class="cat-name">پیراهن</div>
             </div>
             <div class="cat-item">
-                <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80" alt="کیف">
-                <div class="cat-overlay">کیف</div>
+                <div class="cat-img-box"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=400&q=80" alt="کیف"></div>
+                <div class="cat-name">کیف چرم</div>
             </div>
             <div class="cat-item">
-                <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80" alt="کفش">
-                <div class="cat-overlay">کفش</div>
+                <div class="cat-img-box"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=400&q=80" alt="کفش"></div>
+                <div class="cat-name">کفش</div>
             </div>
             <div class="cat-item">
-                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="اکسسوری">
-                <div class="cat-overlay">اکسسوری</div>
+                <div class="cat-img-box"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=400&q=80" alt="اکسسوری"></div>
+                <div class="cat-name">اکسسوری</div>
             </div>
             <div class="cat-item">
-                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80" alt="کت و شلوار">
-                <div class="cat-overlay">کت و شلوار</div>
+                <div class="cat-img-box"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=400&q=80" alt="کت"></div>
+                <div class="cat-name">کت و پالتو</div>
             </div>
             <div class="cat-item">
-                <img src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=600&q=80" alt="شال و روسری">
-                <div class="cat-overlay">شال و روسری</div>
+                <div class="cat-img-box"><img src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=400&q=80" alt="شال"></div>
+                <div class="cat-name">شال و روسری</div>
             </div>
         </div>
     </section>
 
     <!-- Products -->
     <section class="products">
-        <h2 class="prod-title">محصولات پرفروش</h2>
+        <h2 class="prod-title en">Best Sellers</h2>
         <p class="prod-sub">محبوب‌ترین انتخاب‌های این فصل</p>
         <div class="prod-grid">
             <div class="prod-card">
@@ -368,7 +353,7 @@
                     <div class="add-btn">افزودن به سبد خرید</div>
                 </div>
                 <div class="prod-info">
-                    <h3>پیراهن مجلسی مینیمال</h3>
+                    <h3>پیراهن پاییزی مینیمال</h3>
                     <p class="price">۲,۵۰۰,۰۰۰ تومان</p>
                 </div>
             </div>
@@ -379,7 +364,7 @@
                     <div class="add-btn">افزودن به سبد خرید</div>
                 </div>
                 <div class="prod-info">
-                    <h3>کت تک زنانه مشکی</h3>
+                    <h3>پالتو پشمی کرم</h3>
                     <p class="price"><span class="old-price">۴,۵۰۰,۰۰۰</span> ۳,۸۰۰,۰۰۰ تومان</p>
                 </div>
             </div>
@@ -389,7 +374,7 @@
                     <div class="add-btn">افزودن به سبد خرید</div>
                 </div>
                 <div class="prod-info">
-                    <h3>شومیز ابریشمی</h3>
+                    <h3>شومیز ابریشمی زیتونی</h3>
                     <p class="price">۱,۹۰۰,۰۰۰ تومان</p>
                 </div>
             </div>
@@ -400,14 +385,14 @@
                     <div class="add-btn">افزودن به سبد خرید</div>
                 </div>
                 <div class="prod-info">
-                    <h3>دامن پلیسه بلند</h3>
+                    <h3>دامن پلیسه قهوه‌ای</h3>
                     <p class="price">۲,۲۰۰,۰۰۰ تومان</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Editorial Section - NEW -->
+    <!-- Editorial Section -->
     <section class="editorial">
         <div class="editorial-content">
             <p class="editorial-quote en">"Fashion is not something that exists in dresses only. Fashion is in the sky, in the street."</p>
@@ -415,33 +400,11 @@
         </div>
     </section>
 
-    <!-- Testimonials - NEW -->
-    <section class="testimonials">
-        <h2 class="en">What Our Clients Say</h2>
-        <div class="test-grid">
-            <div class="test-card">
-                <div class="test-stars">⭐⭐⭐⭐⭐</div>
-                <p class="test-text">"کیفیت پارچه‌ها فوق‌العاده‌ست. دقیقاً همون چیزی بود که می‌خواستم."</p>
-                <p class="test-name">سارا محمدی</p>
-            </div>
-            <div class="test-card">
-                <div class="test-stars">⭐⭐⭐⭐⭐</div>
-                <p class="test-text">"ارسال سریع و بسته‌بندی شیک. حتماً دوباره خرید می‌کنم."</p>
-                <p class="test-name">مریم احمدی</p>
-            </div>
-            <div class="test-card">
-                <div class="test-stars">⭐⭐⭐⭐⭐</div>
-                <p class="test-text">"طراحی‌ها خیلی مدرن و خاص هستن. عاشق شومیز ابریشمی شدم!"</p>
-                <p class="test-name">نازنین کریمی</p>
-            </div>
-        </div>
-    </section>
-
     <!-- Promo Banner -->
     <section class="promo">
         <div class="promo-content">
-            <h2 class="en">SUMMER SALE</h2>
-            <p>تا ۵۰٪ تخفیف روی کالکشن تابستانی</p>
+            <h2 class="en">Autumn Sale</h2>
+            <p>تا ۵۰٪ تخفیف روی کالکشن پاییزی</p>
             <div class="promo-code">MODA50</div>
         </div>
     </section>
@@ -456,7 +419,7 @@
             <div class="footer-col">
                 <h4>لینک‌های سریع</h4>
                 <a href="#">خانه</a>
-                <a href="#">کالکشن جدید</a>
+                <a href="#">کالکشن پاییز</a>
                 <a href="#">تخفیف‌ها</a>
                 <a href="#">درباره ما</a>
             </div>
@@ -470,7 +433,7 @@
             <div class="footer-col">
                 <h4>عضویت در خبرنامه</h4>
                 <p>برای اطلاع از جدیدترین تخفیف‌ها ایمیل خود را وارد کنید.</p>
-                <input type="email" placeholder="ایمیل شما" style="width: 100%; padding: 10px; margin-top: 10px; background: #2c2c2c; border: 1px solid #c9a96e; color: #fff; outline: none; border-radius: 5px;">
+                <input type="email" placeholder="ایمیل شما" style="width: 100%; padding: 10px; margin-top: 10px; background: rgba(255,255,255,0.1); border: 1px solid var(--accent); color: #fff; outline: none; border-radius: 5px;">
             </div>
         </div>
         <div class="footer-bottom">
