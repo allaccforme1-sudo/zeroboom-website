@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GUSTO | رستوران ایتالیایی</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: #1a1a1a;
+            color: #f5f5dc;
+            overflow-x: hidden;
+        }
+        .en { font-family: 'Playfair Display', serif; }
+
+        /* Navbar */
+        .nav {
+            position: fixed; top: 0; width: 100%; padding: 25px 50px;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(26, 26, 26, 0.95); backdrop-filter: blur(10px);
+            z-index: 100; border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .logo { font-size: 1.8rem; color: #d4af37; letter-spacing: 3px; }
+        .nav ul { display: flex; gap: 30px; list-style: none; }
+        .nav a { color: #f5f5dc; text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .nav a:hover { color: #d4af37; }
+
+        /* Hero */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; position: relative;
+            background: url('https://images.weserv.nl/?url=https://images.unsplash.com/photo-1517248135467-4c7edcad34c4&w=1920&q=80') center/cover;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        .hero-content { position: relative; z-index: 1; padding: 0 20px; }
+        .hero h1 {
+            font-size: 7rem; color: #d4af37; letter-spacing: 15px;
+            margin-bottom: 20px; text-shadow: 3px 3px 15px rgba(0,0,0,0.8);
+        }
+        .hero p { font-size: 1.3rem; letter-spacing: 3px; margin-bottom: 40px; }
+        .btn {
+            padding: 15px 45px; background: transparent; color: #d4af37;
+            border: 2px solid #d4af37; text-decoration: none; font-size: 1rem;
+            transition: all 0.3s; display: inline-block;
+        }
+        .btn:hover { background: #d4af37; color: #1a1a1a; }
+
+        /* About */
+        .about {
+            padding: 100px 50px; text-align: center;
+            background: #1a1a1a;
+        }
+        .about h2 { font-size: 3rem; color: #d4af37; margin-bottom: 30px; }
+        .about p { max-width: 800px; margin: 0 auto; color: #ccc; font-size: 1.1rem; line-height: 1.8; }
+
+        /* Menu */
+        .menu { padding: 100px 50px; text-align: center; background: #222; }
+        .menu h2 { font-size: 3rem; color: #d4af37; margin-bottom: 10px; }
+        .menu .sub { color: #888; margin-bottom: 60px; }
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px; max-width: 1200px; margin: 0 auto;
+        }
+        .dish {
+            background: #2a2a2a; border-radius: 10px; overflow: hidden;
+            transition: transform 0.3s; border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .dish:hover { transform: translateY(-10px); border-color: #d4af37; }
+        .dish img { width: 100%; height: 250px; object-fit: cover; }
+        .dish-info { padding: 25px; }
+        .dish h3 { font-size: 1.3rem; margin-bottom: 10px; color: #f5f5dc; }
+        .dish .price { color: #d4af37; font-size: 1.2rem; font-weight: 700; }
+        .dish .desc { color: #aaa; font-size: 0.9rem; margin-top: 10px; }
+
+        /* Gallery */
+        .gallery { padding: 100px 50px; text-align: center; background: #1a1a1a; }
+        .gallery h2 { font-size: 3rem; color: #d4af37; margin-bottom: 60px; }
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px; max-width: 1200px; margin: 0 auto;
+        }
+        .gallery-item {
+            position: relative; overflow: hidden; border-radius: 10px;
+            height: 300px;
+        }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        /* Reservation */
+        .reserve {
+            background: url('https://images.weserv.nl/?url=https://images.unsplash.com/photo-1559339352-11d035aa65de&w=1920&q=80') center/cover;
+            padding: 100px 50px; text-align: center; position: relative;
+        }
+        .reserve::before {
+            content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.7);
+        }
+        .reserve-content { position: relative; z-index: 1; }
+        .reserve h2 { font-size: 3rem; color: #d4af37; margin-bottom: 20px; }
+        .reserve p { margin-bottom: 40px; font-size: 1.1rem; }
+        .form {
+            max-width: 500px; margin: 0 auto;
+            display: flex; flex-direction: column; gap: 15px;
+        }
+        .form input {
+            padding: 15px; background: rgba(255,255,255,0.1);
+            border: 1px solid #d4af37; color: #f5f5dc;
+            border-radius: 5px; font-size: 1rem; outline: none;
+        }
+        .form button {
+            padding: 15px; background: #d4af37; color: #1a1a1a;
+            border: none; border-radius: 5px; font-size: 1rem;
+            cursor: pointer; transition: background 0.3s;
+        }
+        .form button:hover { background: #b8941f; }
+
+        /* Testimonials */
+        .testimonials { padding: 100px 50px; text-align: center; background: #222; }
+        .testimonials h2 { font-size: 3rem; color: #d4af37; margin-bottom: 60px; }
+        .test-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px; max-width: 1200px; margin: 0 auto;
+        }
+        .test-card {
+            background: #2a2a2a; padding: 40px 30px; border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .test-stars { color: #d4af37; font-size: 1.2rem; margin-bottom: 20px; }
+        .test-text { color: #ccc; font-size: 1rem; line-height: 1.8; margin-bottom: 20px; }
+        .test-name { color: #d4af37; font-weight: 700; }
+
+        /* Footer */
+        footer {
+            background: #0f0f0f; padding: 60px 50px 30px; text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px; max-width: 1200px; margin: 0 auto 40px; text-align: right;
+        }
+        .footer-col h4 { color: #d4af37; margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-col p, .footer-col a { color: #888; font-size: 0.9rem; line-height: 2; display: block; text-decoration: none; }
+        .footer-col a:hover { color: #d4af37; }
+        .footer-bottom { color: #555; font-size: 0.85rem; border-top: 1px solid #222; padding-top: 30px; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 4rem; letter-spacing: 8px; }
+            .nav { padding: 15px 20px; }
+            .nav ul { display: none; }
+            .menu, .reserve, .gallery, .testimonials, .about { padding: 60px 20px; }
+            .menu h2, .reserve h2, .gallery h2, .testimonials h2, .about h2 { font-size: 2rem; }
+            .footer-grid { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav">
+        <div class="logo en">GUSTO</div>
+        <ul>
+            <li><a href="#about">درباره ما</a></li>
+            <li><a href="#menu">منو</a></li>
+            <li><a href="#gallery">گالری</a></li>
+            <li><a href="#reserve">رزرو</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="en">GUSTO</h1>
+            <p>طعم اصیل ایتالیا در قلب شهر</p>
+            <a href="#menu" class="btn">مشاهده منو</a>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2 class="en">Our Story</h2>
+        <p>رستوران گوستو با بیش از ۲۰ سال تجربه در ارائه غذاهای اصیل ایتالیایی، با بهترین مواد اولیه و دستور پخت‌های سنتی، تجربه‌ای بی‌نظیر از طعم‌های مدیترانه‌ای را برای شما به ارمغان می‌آورد.</p>
+    </section>
+
+    <section class="menu" id="menu">
+        <h2 class="en">Menu</h2>
+        <p class="sub">غذاهای دست‌ساز با بهترین مواد اولیه</p>
+        <div class="grid">
+            <div class="dish">
+                <img src="https://images.weserv.nl/?url=https://images.unsplash.com/photo-1565299624946-b28f40a0ae38&w=600&q=80" alt="پیتزا">
+                <div class="dish-info">
+                    <h3>پیتزا مارگاریتا</h3>
+                    <p class="price">۴۵۰,۰۰۰ تومان</p>
+                    <p class="desc">گوجه تازه، موزارلا، ریحان</p>
+                </div>
+            </div>
+            <div class="dish">
+                <img src="https://images.weserv.nl/?url=https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9&w=600&q=80" alt="پاستا">
+                <div class="dish-info">
+                    <h3>پاستا آلفردو</h3>
+                    <p class="price">۳۸۰,۰۰۰ تومان</p>
+                    <p class="desc">خامه، پارمزان، قارچ</p>
+                </div>
+            </div>
+            <div class="dish">
+                <img src="https://images.weserv.nl/?url=https://images.unsplash.com/photo-1551183053-bf91a1d81141&w=600&q=80" alt="ریزوتو">
+                <div class="dish-info">
+                    <h3>ریزوتو قارچ</h3>
+                    <p class="price">۵۲۰,۰۰۰ تومان</p>
+                    <p class="desc">برنج آربوریو، قارچ جنگلی</p>
+                </div>
+            </div>
+            <div class="dish">
+                <img src="https://images.weserv.nl/?url=https://images.unsplash.com/photo-1563805042-7684c019e1cb&w=600&q=80" alt="دسر">
+                <div class="dish-info">
+                    <h3>تیرامیسو</h3>
+                    <p class="price">۲۸۰,۰۰۰ تومان</p>
+                    <p class="desc">دسر کلاسیک ایتالیایی</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <h2 class="en">Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.weserv.nl/?url=https://images.unsplash.com/photo-1414235077428-338989a2e8c0&w=600&q=80" alt="رستوران">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.weserv.nl/?url=https://images.unsplash.com/photo-1555396273-367ea4eb4db5&w=600&q=80" alt="غذا">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.weserv.nl/?url=https://images.unsplash.com/photo-1559339352-11d035aa65de&w=600&q=80" alt="فضای داخلی">
+            </div>
+        </div>
+    </section>
+
+    <section class="reserve" id="reserve">
+        <div class="reserve-content">
+            <h2 class="en">Reservation</h2>
+            <p>برای تجربه‌ای به‌یادماندنی، میز خود را رزرو کنید</p>
+            <form class="form">
+                <input type="text" placeholder="نام و نام خانوادگی">
+                <input type="tel" placeholder="شماره تماس">
+                <input type="date">
+                <input type="number" placeholder="تعداد نفرات" min="1" max="20">
+                <button type="submit">رزرو میز</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <h2 class="en">Testimonials</h2>
+        <div class="test-grid">
+            <div class="test-card">
+                <div class="test-stars">⭐⭐⭐⭐⭐</div>
+                <p class="test-text">"بهترین پاستایی که تا حالا خوردم! فضای رستوران هم فوق‌العاده‌ست."</p>
+                <p class="test-name">علی محمدی</p>
+            </div>
+            <div class="test-card">
+                <div class="test-stars">⭐⭐⭐⭐⭐</div>
+                <p class="test-text">"پیتزا مارگاریتا دقیقاً مثل ایتالیا بود. حتماً دوباره میام."</p>
+                <p class="test-name">سارا احمدی</p>
+            </div>
+            <div class="test-card">
+                <div class="test-stars">⭐⭐⭐⭐⭐</div>
+                <p class="test-text">"خدمتکاران بسیار محترم و غذاها عالی. پیشنهاد می‌کنم."</p>
+                <p class="test-name">رضا کریمی</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4 class="en">GUSTO</h4>
+                <p>رستوران ایتالیایی با بیش از ۲۰ سال تجربه در ارائه غذاهای اصیل.</p>
+            </div>
+            <div class="footer-col">
+                <h4>ساعات کاری</h4>
+                <p>شنبه تا چهارشنبه: ۱۲-۲۳</p>
+                <p>پنجشنبه و جمعه: ۱۲-۲۴</p>
+            </div>
+            <div class="footer-col">
+                <h4>تماس</h4>
+                <a href="tel:02112345678">۰۲۱-۱۲۳۴۵۶۷۸</a>
+                <a href="mailto:info@gusto.ir">info@gusto.ir</a>
+            </div>
+            <div class="footer-col">
+                <h4>آدرس</h4>
+                <p>تهران، خیابان ولیعصر، پلاک ۱۲۳</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 GUSTO Ristorante. تمامی حقوق محفوظ است.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
