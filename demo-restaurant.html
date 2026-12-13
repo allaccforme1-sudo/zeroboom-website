@@ -28,7 +28,7 @@
         .nav a { color: #f5f5dc; text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
         .nav a:hover { color: #d4af37; }
 
-        /* Hero */
+        /* Hero - با انیمیشن حرفه‌ای */
         .hero {
             height: 100vh; display: flex; align-items: center; justify-content: center;
             text-align: center; position: relative;
@@ -39,17 +39,109 @@
             background: rgba(0, 0, 0, 0.6);
         }
         .hero-content { position: relative; z-index: 1; padding: 0 20px; }
+        
+        /* انیمیشن حرفه‌ای عنوان */
         .hero h1 {
-            font-size: 7rem; color: #d4af37; letter-spacing: 15px;
-            margin-bottom: 20px; text-shadow: 3px 3px 15px rgba(0,0,0,0.8);
+            font-size: 7rem;
+            letter-spacing: 20px;
+            margin-bottom: 20px;
+            background: linear-gradient(
+                135deg,
+                #d4af37 0%,
+                #f4e4a6 25%,
+                #d4af37 50%,
+                #b8941f 75%,
+                #d4af37 100%
+            );
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: 
+                gradientShift 4s ease infinite,
+                fadeInScale 1.5s ease-out,
+                letterSpacing 2s ease-out;
+            text-shadow: none;
+            filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.3));
         }
-        .hero p { font-size: 1.3rem; letter-spacing: 3px; margin-bottom: 40px; }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes fadeInScale {
+            0% { 
+                opacity: 0; 
+                transform: scale(0.5) translateY(30px);
+                filter: blur(10px);
+            }
+            100% { 
+                opacity: 1; 
+                transform: scale(1) translateY(0);
+                filter: blur(0);
+            }
+        }
+        
+        @keyframes letterSpacing {
+            0% { letter-spacing: 50px; }
+            100% { letter-spacing: 20px; }
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+        }
+        
         .btn {
-            padding: 15px 45px; background: transparent; color: #d4af37;
-            border: 2px solid #d4af37; text-decoration: none; font-size: 1rem;
-            transition: all 0.3s; display: inline-block;
+            padding: 15px 45px;
+            background: transparent;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: inline-block;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.8s forwards;
+            position: relative;
+            overflow: hidden;
         }
-        .btn:hover { background: #d4af37; color: #1a1a1a; }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            background: #d4af37;
+            color: #1a1a1a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
         /* About */
         .about {
@@ -59,8 +151,119 @@
         .about h2 { font-size: 3rem; color: #d4af37; margin-bottom: 30px; }
         .about p { max-width: 800px; margin: 0 auto; color: #ccc; font-size: 1.1rem; line-height: 1.8; }
 
+        /* Philosophy Section - جایگزین Chef */
+        .philosophy {
+            padding: 100px 50px;
+            background: #222;
+            position: relative;
+            overflow: hidden;
+        }
+        .philosophy::before {
+            content: 'GUSTO';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 18rem;
+            color: rgba(212, 175, 55, 0.03);
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 20px;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .philosophy-image {
+            position: relative;
+            height: 500px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        .philosophy-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), transparent);
+            pointer-events: none;
+        }
+        .philosophy-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .philosophy-image:hover img {
+            transform: scale(1.05);
+        }
+        .philosophy-content {
+            text-align: right;
+        }
+        .philosophy-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            color: #d4af37;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            padding: 6px 15px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 20px;
+        }
+        .philosophy-content h2 {
+            font-size: 3rem;
+            color: #f5f5dc;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+        .philosophy-content h2 em {
+            color: #d4af37;
+            font-style: italic;
+        }
+        .philosophy-content p {
+            color: #bbb;
+            font-size: 1rem;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+        .philosophy-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .feature-icon {
+            width: 40px; height: 40px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .feature-text {
+            font-size: 0.9rem;
+            color: #ccc;
+            letter-spacing: 1px;
+        }
+
         /* Menu */
-        .menu { padding: 100px 50px; text-align: center; background: #222; }
+        .menu { padding: 100px 50px; text-align: center; background: #1a1a1a; }
         .menu h2 { font-size: 3rem; color: #d4af37; margin-bottom: 10px; }
         .menu .sub { color: #888; margin-bottom: 60px; }
         .grid {
@@ -77,116 +280,6 @@
         .dish h3 { font-size: 1.3rem; margin-bottom: 10px; color: #f5f5dc; }
         .dish .price { color: #d4af37; font-size: 1.2rem; font-weight: 700; }
         .dish .desc { color: #aaa; font-size: 0.9rem; margin-top: 10px; }
-
-        /* Chef Section - NEW */
-        .chef {
-            padding: 100px 50px;
-            background: #1a1a1a;
-            position: relative;
-            overflow: hidden;
-        }
-        .chef::before {
-            content: 'GUSTO';
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 20rem;
-            color: rgba(212, 175, 55, 0.03);
-            font-family: 'Playfair Display', serif;
-            letter-spacing: 20px;
-            pointer-events: none;
-            white-space: nowrap;
-        }
-        .chef-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            max-width: 1200px;
-            margin: 0 auto;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-        .chef-image {
-            position: relative;
-            height: 500px;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        .chef-image::before {
-            content: '';
-            position: absolute;
-            top: 20px; right: 20px;
-            width: 100%; height: 100%;
-            border: 2px solid #d4af37;
-            border-radius: 10px;
-            z-index: -1;
-        }
-        .chef-image img {
-            width: 100%; height: 100%;
-            object-fit: cover;
-            border-radius: 10px;
-        }
-        .chef-content {
-            text-align: right;
-        }
-        .chef-tag {
-            display: inline-block;
-            font-size: 0.8rem;
-            letter-spacing: 4px;
-            color: #d4af37;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-            padding: 6px 15px;
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            border-radius: 20px;
-        }
-        .chef-content h2 {
-            font-size: 3rem;
-            color: #f5f5dc;
-            margin-bottom: 10px;
-            line-height: 1.2;
-        }
-        .chef-content h2 em {
-            color: #d4af37;
-            font-style: italic;
-        }
-        .chef-name {
-            font-size: 1.2rem;
-            color: #d4af37;
-            margin-bottom: 25px;
-            letter-spacing: 2px;
-        }
-        .chef-content p {
-            color: #bbb;
-            font-size: 1rem;
-            line-height: 1.9;
-            margin-bottom: 20px;
-        }
-        .chef-stats {
-            display: flex;
-            gap: 40px;
-            margin-top: 40px;
-            padding-top: 30px;
-            border-top: 1px solid rgba(212, 175, 55, 0.2);
-        }
-        .stat-item {
-            text-align: center;
-        }
-        .stat-number {
-            font-size: 2.5rem;
-            color: #d4af37;
-            font-family: 'Playfair Display', serif;
-            font-weight: 700;
-            display: block;
-        }
-        .stat-label {
-            font-size: 0.85rem;
-            color: #888;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-top: 5px;
-        }
 
         /* Gallery */
         .gallery { padding: 100px 50px; text-align: center; background: #222; }
@@ -217,20 +310,24 @@
         .footer-bottom { color: #555; font-size: 0.85rem; border-top: 1px solid #222; padding-top: 30px; }
 
         @media (max-width: 768px) {
-            .hero h1 { font-size: 4rem; letter-spacing: 8px; }
+            .hero h1 { font-size: 4rem; letter-spacing: 10px; }
+            @keyframes letterSpacing {
+                0% { letter-spacing: 30px; }
+                100% { letter-spacing: 10px; }
+            }
             .nav { padding: 15px 20px; }
             .nav ul { display: none; }
-            .menu, .gallery, .about, .chef { padding: 60px 20px; }
-            .menu h2, .gallery h2, .about h2, .chef-content h2 { font-size: 2rem; }
-            .chef-grid {
+            .menu, .gallery, .about, .philosophy { padding: 60px 20px; }
+            .menu h2, .gallery h2, .about h2, .philosophy-content h2 { font-size: 2rem; }
+            .philosophy-grid {
                 grid-template-columns: 1fr;
                 gap: 40px;
             }
-            .chef-image { height: 350px; }
-            .chef-content { text-align: center; }
-            .chef-stats { justify-content: center; flex-wrap: wrap; gap: 20px; }
+            .philosophy-image { height: 350px; }
+            .philosophy-content { text-align: center; }
+            .philosophy-features { justify-content: center; }
             .footer-grid { text-align: center; }
-            .chef::before { font-size: 8rem; }
+            .philosophy::before { font-size: 8rem; }
         }
     </style>
 </head>
@@ -240,7 +337,7 @@
         <div class="logo en">GUSTO</div>
         <ul>
             <li><a href="#about">درباره ما</a></li>
-            <li><a href="#chef">سرآشپز</a></li>
+            <li><a href="#philosophy">فلسفه ما</a></li>
             <li><a href="#menu">منو</a></li>
             <li><a href="#gallery">گالری</a></li>
         </ul>
@@ -259,30 +356,33 @@
         <p>رستوران گوستو با بیش از ۲۰ سال تجربه در ارائه غذاهای اصیل ایتالیایی، با بهترین مواد اولیه و دستور پخت‌های سنتی، تجربه‌ای بی‌نظیر از طعم‌های مدیترانه‌ای را برای شما به ارمغان می‌آورد.</p>
     </section>
 
-    <!-- Chef Section - NEW -->
-    <section class="chef" id="chef">
-        <div class="chef-grid">
-            <div class="chef-image">
-                <img src="https://images.weserv.nl/?url=https://images.unsplash.com/photo-1583394293214-28ded5854ff7&w=800&q=80" alt="سرآشپز گوستو">
+    <!-- Philosophy Section - جایگزین Chef -->
+    <section class="philosophy" id="philosophy">
+        <div class="philosophy-grid">
+            <div class="philosophy-image">
+                <img src="https://images.weserv.nl/?url=https://images.unsplash.com/photo-1414235077428-338989a2e8c0&w=800&q=80" alt="فلسفه گوستو">
             </div>
-            <div class="chef-content">
-                <span class="chef-tag">Master Chef</span>
-                <h2 class="en">The Art of <em>Italian</em> Cuisine</h2>
-                <p class="chef-name">— Chef Marco Rossi</p>
-                <p>سرآشپز مارکو روسی با بیش از دو دهه تجربه در بهترین رستوران‌های میلان و رم، حالا در گوستو هنر آشپزی ایتالیایی را به شما تقدیم می‌کند.</p>
-                <p>هر بشقاب که از دستان او بیرون می‌آید، داستانی از طعم‌ها، عطرهای مدیترانه‌ای و عشق به غذای اصیل است.</p>
-                <div class="chef-stats">
-                    <div class="stat-item">
-                        <span class="stat-number">20+</span>
-                        <span class="stat-label">سال تجربه</span>
+            <div class="philosophy-content">
+                <span class="philosophy-tag">Our Philosophy</span>
+                <h2 class="en">The Art of <em>Authentic</em> Italian Cuisine</h2>
+                <p>در گوستو، ما معتقدیم که هر وعده غذایی باید یه تجربه باشه. از انتخاب مواد اولیه تا لحظه سرو، همه چیز با دقت و عشق انجام میشه.</p>
+                <p>دستور پخت‌های ما نسل به نسل منتقل شدن و هر بشقاب داستانی از سنت، کیفیت و طعم اصیل ایتالیایی رو روایت می‌کنه.</p>
+                <div class="philosophy-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">🌿</div>
+                        <span class="feature-text">مواد اولیه تازه</span>
                     </div>
-                    <div class="stat-item">
-                        <span class="stat-number">3</span>
-                        <span class="stat-label">ستاره میشلن</span>
+                    <div class="feature-item">
+                        <div class="feature-icon">👨‍🍳</div>
+                        <span class="feature-text">سرآشپزهای حرفه‌ای</span>
                     </div>
-                    <div class="stat-item">
-                        <span class="stat-number">150+</span>
-                        <span class="stat-label">دستور پخت</span>
+                    <div class="feature-item">
+                        <div class="feature-icon">🍷</div>
+                        <span class="feature-text">شراب‌های منتخب</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">✨</div>
+                        <span class="feature-text">فضای لوکس</span>
                     </div>
                 </div>
             </div>
