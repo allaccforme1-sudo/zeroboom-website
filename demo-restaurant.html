@@ -78,8 +78,118 @@
         .dish .price { color: #d4af37; font-size: 1.2rem; font-weight: 700; }
         .dish .desc { color: #aaa; font-size: 0.9rem; margin-top: 10px; }
 
+        /* Chef Section - NEW */
+        .chef {
+            padding: 100px 50px;
+            background: #1a1a1a;
+            position: relative;
+            overflow: hidden;
+        }
+        .chef::before {
+            content: 'GUSTO';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20rem;
+            color: rgba(212, 175, 55, 0.03);
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 20px;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .chef-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .chef-image {
+            position: relative;
+            height: 500px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .chef-image::before {
+            content: '';
+            position: absolute;
+            top: 20px; right: 20px;
+            width: 100%; height: 100%;
+            border: 2px solid #d4af37;
+            border-radius: 10px;
+            z-index: -1;
+        }
+        .chef-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .chef-content {
+            text-align: right;
+        }
+        .chef-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            color: #d4af37;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            padding: 6px 15px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 20px;
+        }
+        .chef-content h2 {
+            font-size: 3rem;
+            color: #f5f5dc;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        .chef-content h2 em {
+            color: #d4af37;
+            font-style: italic;
+        }
+        .chef-name {
+            font-size: 1.2rem;
+            color: #d4af37;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+        .chef-content p {
+            color: #bbb;
+            font-size: 1rem;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+        .chef-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            color: #d4af37;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: #888;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
         /* Gallery */
-        .gallery { padding: 100px 50px; text-align: center; background: #1a1a1a; }
+        .gallery { padding: 100px 50px; text-align: center; background: #222; }
         .gallery h2 { font-size: 3rem; color: #d4af37; margin-bottom: 60px; }
         .gallery-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -91,48 +201,6 @@
         }
         .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
         .gallery-item:hover img { transform: scale(1.1); }
-
-        /* Reservation */
-        .reserve {
-            background: url('https://images.weserv.nl/?url=https://images.unsplash.com/photo-1559339352-11d035aa65de&w=1920&q=80') center/cover;
-            padding: 100px 50px; text-align: center; position: relative;
-        }
-        .reserve::before {
-            content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.7);
-        }
-        .reserve-content { position: relative; z-index: 1; }
-        .reserve h2 { font-size: 3rem; color: #d4af37; margin-bottom: 20px; }
-        .reserve p { margin-bottom: 40px; font-size: 1.1rem; }
-        .form {
-            max-width: 500px; margin: 0 auto;
-            display: flex; flex-direction: column; gap: 15px;
-        }
-        .form input {
-            padding: 15px; background: rgba(255,255,255,0.1);
-            border: 1px solid #d4af37; color: #f5f5dc;
-            border-radius: 5px; font-size: 1rem; outline: none;
-        }
-        .form button {
-            padding: 15px; background: #d4af37; color: #1a1a1a;
-            border: none; border-radius: 5px; font-size: 1rem;
-            cursor: pointer; transition: background 0.3s;
-        }
-        .form button:hover { background: #b8941f; }
-
-        /* Testimonials */
-        .testimonials { padding: 100px 50px; text-align: center; background: #222; }
-        .testimonials h2 { font-size: 3rem; color: #d4af37; margin-bottom: 60px; }
-        .test-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px; max-width: 1200px; margin: 0 auto;
-        }
-        .test-card {
-            background: #2a2a2a; padding: 40px 30px; border-radius: 10px;
-            border: 1px solid rgba(212, 175, 55, 0.2);
-        }
-        .test-stars { color: #d4af37; font-size: 1.2rem; margin-bottom: 20px; }
-        .test-text { color: #ccc; font-size: 1rem; line-height: 1.8; margin-bottom: 20px; }
-        .test-name { color: #d4af37; font-weight: 700; }
 
         /* Footer */
         footer {
@@ -152,9 +220,17 @@
             .hero h1 { font-size: 4rem; letter-spacing: 8px; }
             .nav { padding: 15px 20px; }
             .nav ul { display: none; }
-            .menu, .reserve, .gallery, .testimonials, .about { padding: 60px 20px; }
-            .menu h2, .reserve h2, .gallery h2, .testimonials h2, .about h2 { font-size: 2rem; }
+            .menu, .gallery, .about, .chef { padding: 60px 20px; }
+            .menu h2, .gallery h2, .about h2, .chef-content h2 { font-size: 2rem; }
+            .chef-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .chef-image { height: 350px; }
+            .chef-content { text-align: center; }
+            .chef-stats { justify-content: center; flex-wrap: wrap; gap: 20px; }
             .footer-grid { text-align: center; }
+            .chef::before { font-size: 8rem; }
         }
     </style>
 </head>
@@ -164,9 +240,9 @@
         <div class="logo en">GUSTO</div>
         <ul>
             <li><a href="#about">درباره ما</a></li>
+            <li><a href="#chef">سرآشپز</a></li>
             <li><a href="#menu">منو</a></li>
             <li><a href="#gallery">گالری</a></li>
-            <li><a href="#reserve">رزرو</a></li>
         </ul>
     </nav>
 
@@ -181,6 +257,36 @@
     <section class="about" id="about">
         <h2 class="en">Our Story</h2>
         <p>رستوران گوستو با بیش از ۲۰ سال تجربه در ارائه غذاهای اصیل ایتالیایی، با بهترین مواد اولیه و دستور پخت‌های سنتی، تجربه‌ای بی‌نظیر از طعم‌های مدیترانه‌ای را برای شما به ارمغان می‌آورد.</p>
+    </section>
+
+    <!-- Chef Section - NEW -->
+    <section class="chef" id="chef">
+        <div class="chef-grid">
+            <div class="chef-image">
+                <img src="https://images.weserv.nl/?url=https://images.unsplash.com/photo-1583394293214-28ded5854ff7&w=800&q=80" alt="سرآشپز گوستو">
+            </div>
+            <div class="chef-content">
+                <span class="chef-tag">Master Chef</span>
+                <h2 class="en">The Art of <em>Italian</em> Cuisine</h2>
+                <p class="chef-name">— Chef Marco Rossi</p>
+                <p>سرآشپز مارکو روسی با بیش از دو دهه تجربه در بهترین رستوران‌های میلان و رم، حالا در گوستو هنر آشپزی ایتالیایی را به شما تقدیم می‌کند.</p>
+                <p>هر بشقاب که از دستان او بیرون می‌آید، داستانی از طعم‌ها، عطرهای مدیترانه‌ای و عشق به غذای اصیل است.</p>
+                <div class="chef-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">20+</span>
+                        <span class="stat-label">سال تجربه</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">ستاره میشلن</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">150+</span>
+                        <span class="stat-label">دستور پخت</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
     <section class="menu" id="menu">
@@ -233,41 +339,6 @@
             </div>
             <div class="gallery-item">
                 <img src="https://images.weserv.nl/?url=https://images.unsplash.com/photo-1559339352-11d035aa65de&w=600&q=80" alt="فضای داخلی">
-            </div>
-        </div>
-    </section>
-
-    <section class="reserve" id="reserve">
-        <div class="reserve-content">
-            <h2 class="en">Reservation</h2>
-            <p>برای تجربه‌ای به‌یادماندنی، میز خود را رزرو کنید</p>
-            <form class="form">
-                <input type="text" placeholder="نام و نام خانوادگی">
-                <input type="tel" placeholder="شماره تماس">
-                <input type="date">
-                <input type="number" placeholder="تعداد نفرات" min="1" max="20">
-                <button type="submit">رزرو میز</button>
-            </form>
-        </div>
-    </section>
-
-    <section class="testimonials">
-        <h2 class="en">Testimonials</h2>
-        <div class="test-grid">
-            <div class="test-card">
-                <div class="test-stars">⭐⭐⭐⭐⭐</div>
-                <p class="test-text">"بهترین پاستایی که تا حالا خوردم! فضای رستوران هم فوق‌العاده‌ست."</p>
-                <p class="test-name">علی محمدی</p>
-            </div>
-            <div class="test-card">
-                <div class="test-stars">⭐⭐⭐⭐⭐</div>
-                <p class="test-text">"پیتزا مارگاریتا دقیقاً مثل ایتالیا بود. حتماً دوباره میام."</p>
-                <p class="test-name">سارا احمدی</p>
-            </div>
-            <div class="test-card">
-                <div class="test-stars">⭐⭐⭐⭐⭐</div>
-                <p class="test-text">"خدمتکاران بسیار محترم و غذاها عالی. پیشنهاد می‌کنم."</p>
-                <p class="test-name">رضا کریمی</p>
             </div>
         </div>
     </section>
